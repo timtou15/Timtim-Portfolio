@@ -5,23 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pedidos | Celulares &amp; Cia</title>
   <meta name="description" content="Acompanhe seus pedidos simulados.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Pedidos | Celulares &amp; Cia">
   <meta property="og:description" content="Acompanhe seus pedidos simulados.">
+  <meta property="og:image" content="https://timtou15.github.io/Timtim-Portfolio/images/portfolio/celulares-e-cia.jpg">
+  <meta name="theme-color" content="#0e0b0c">
   <link rel="icon" href="images/logo.webp">
+  <link rel="apple-touch-icon" href="images/logo.webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tema');if(t)return t}catch{}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="../shared/css/base.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/products.js"></script>
-  <script src="js/store.js"></script>
+  <script type="module" blocking="render" src="js/pages/pedidos.js"></script>
 </head>
 <body>
-  <script>Store.header()</script>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-bar">Loja de demonstração: nada é vendido, cobrado ou enviado. <a href="../../index.html#portfolio">Voltar ao portfólio</a></p>
+  <p id="offline" role="status" hidden>Você está sem internet. O site continua funcionando com o que já foi carregado.</p>
+  <header class="site-header"><div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="images/logo.webp" alt="" width="46" height="46"><span>Celulares &amp; Cia</span></a>
+    <nav id="menu" class="menu" aria-label="Principal"><a href="index.html">Início</a><a href="produtos.html">Produtos</a><a href="monte-seu-pc.html">Monte seu PC</a><a href="comparar.html">Comparar</a><a href="pedidos.html" aria-current="page">Pedidos</a></nav>
+    <div class="quick">
+      <button type="button" class="search-btn" data-open-search aria-label="Buscar produtos" aria-keyshortcuts="Control+K"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+      <button type="button" data-theme-toggle aria-label="Trocar tema"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+      <a href="favoritos.html" aria-label="Favoritos"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.700-7.5-10.200A4.300 4.300 0 0 1 12 7.300a4.300 4.300 0 0 1 7.5 2.5C19.500 15.300 12 20 12 20z"/></svg><span class="count" data-count="fav"></span></a>
+      <button type="button" data-open-cart aria-label="Abrir carrinho"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2.2-7.5H6.300"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="count" data-count="cart"></span></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div></header>
   <main id="conteudo">
-    <div class="wrap page-head"><h1>Pedidos</h1><p>As etapas avançam sozinhas, em ritmo acelerado: a entrega simulada leva 30 minutos.</p></div>
+    <div class="wrap page-head"><h1 tabindex="-1">Pedidos</h1><p>As etapas avançam sozinhas, em ritmo acelerado: a entrega simulada leva 30 minutos.</p></div>
     <div class="wrap" id="pedidos"></div>
   </main>
-  <script>Store.footer()</script>
-  <script src="js/pages.js"></script>
+<footer class="site-footer"><div class="wrap footer-grid">
+    <div><h2>Celulares &amp; Cia</h2><p>Placas de vídeo, componentes, consoles e celulares. Loja fictícia criada como projeto de portfólio.</p></div>
+    <div><h2>Loja</h2><ul><li><a href="produtos.html?categoria=placas">Placas de vídeo</a></li><li><a href="produtos.html?categoria=componentes">Componentes</a></li><li><a href="produtos.html?categoria=consoles">Consoles</a></li><li><a href="produtos.html?categoria=controles">Controles</a></li><li><a href="produtos.html?categoria=perifericos">Periféricos</a></li><li><a href="produtos.html?categoria=celulares">Celulares</a></li><li><a href="produtos.html?categoria=acessorios">Acessórios</a></li></ul></div>
+    <div><h2>Ferramentas</h2><ul><li><a href="monte-seu-pc.html">Monte seu PC</a></li><li><a href="comparar.html">Comparar produtos</a></li><li><a href="favoritos.html">Favoritos</a></li><li><a href="pedidos.html">Acompanhar pedido</a></li></ul></div>
+    <div><h2>Sobre</h2><ul><li><a href="sobre.html">Como foi feito</a></li><li><a href="contato.html">Contato</a></li><li><a href="privacidade.html">Privacidade e termos</a></li><li><a href="https://github.com/timtou15/Timtim-Portfolio/tree/main/projetos">Código no GitHub</a></li></ul></div>
+  </div><p class="wrap copyright">© 2022–2026 Luiz Cabral. Marcas e imagens de produtos pertencem aos seus donos.</p></footer>
+  <div id="compare-bar" class="compare-bar" role="region" aria-label="Comparação" hidden></div>
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-titulo"><div class="drawer-in">
+    <div class="drawer-head"><h2 id="drawer-titulo">Carrinho</h2><button type="button" class="icon-btn plain" data-close aria-label="Fechar carrinho"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-body"></div></div></dialog>
+  <dialog id="palette" class="palette" aria-label="Busca rápida"><div>
+    <div class="palette-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input type="text" role="combobox" aria-expanded="true" aria-controls="palette-lista" aria-autocomplete="list" aria-label="Buscar produtos e páginas" placeholder="Produto, categoria ou página" maxlength="60" autocomplete="off" spellcheck="false"><button type="button" class="icon-btn plain" data-close aria-label="Fechar busca"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <ul id="palette-lista" role="listbox" aria-label="Resultados"></ul></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

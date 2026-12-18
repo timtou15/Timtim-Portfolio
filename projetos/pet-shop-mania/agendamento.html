@@ -5,46 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agendar horário | Pet Shop Mania</title>
   <meta name="description" content="Escolha o serviço, o dia e o horário para o seu pet.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Agendar horário | Pet Shop Mania">
   <meta property="og:description" content="Escolha o serviço, o dia e o horário para o seu pet.">
+  <meta property="og:image" content="https://timtou15.github.io/Timtim-Portfolio/images/portfolio/pet-shop-mania.jpg">
+  <meta name="theme-color" content="#f7941d">
   <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="apple-touch-icon" href="images/logo-para-head.webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tema');if(t)return t}catch{}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../shared/css/base.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/layout.js"></script>
+  <script type="module" blocking="render" src="js/pages/agendamento.js"></script>
 </head>
 <body>
-  <script>PetLayout.header()</script>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-bar">Site de demonstração: o pet shop é fictício e o que você digitar fica só no seu navegador. <a href="../../index.html#portfolio">Voltar ao portfólio</a></p>
+  <p id="offline" role="status" hidden>Você está sem internet. O site continua funcionando com o que já foi carregado.</p>
+  <header class="site-header"><div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="images/logo-para-head.webp" alt="" width="40" height="40"><span>Pet Shop Mania</span></a>
+    <nav id="menu" class="menu" aria-label="Principal"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="agendamento.html" aria-current="page">Agendar</a><a href="meus-agendamentos.html">Meus horários</a><a href="meus-pets.html">Meus pets</a><a href="painel.html">Painel</a><a href="encontre.html">Nos encontre</a></nav>
+    <button type="button" class="round" data-theme-toggle aria-label="Trocar tema"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+    <button class="round menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></header>
   <main id="conteudo">
-    <div id="agenda">
-    <div class="page-head"><div class="wrap"><h1 id="titulo-agenda">Agendar horário</h1><p>Atendemos de segunda a sábado, das 10h às 18h.</p></div></div>
+    <div id="agenda">    <div class="page-head"><div class="wrap"><h1 id="titulo-agenda">Agendar horário</h1><p>Atendemos de segunda a sábado, das 10h às 18h.</p></div></div>
 
-      <section class="block"><div class="wrap"><form id="form-agenda" class="booking-grid" novalidate>
-        <div>
-          <fieldset><legend>Seu pet</legend>
-            <div class="field"><label for="especie">Cachorro ou gato?</label><select id="especie" name="especie"><option>Cachorro</option><option>Gato</option></select></div>
-            <div class="field"><label for="pet">Nome do pet</label><input type="text" id="pet" name="pet" aria-describedby="erro-pet" maxlength="40" autocomplete="off"><span class="error" id="erro-pet" data-error="pet" role="alert"></span></div>
-            <div class="choices" id="portes" role="radiogroup" aria-label="Porte"></div><span class="error" id="erro-porte" data-error="porte" role="alert"></span>
-            <label class="check"><input type="checkbox" name="temAlergia"> Possui alguma alergia</label>
-            <div id="campo-alergia" hidden><div class="field"><label for="alergia">Descreva a alergia</label><input type="text" id="alergia" name="alergia" aria-describedby="erro-alergia" maxlength="120"><span class="error" id="erro-alergia" data-error="alergia" role="alert"></span></div></div>
-          </fieldset>
-          <fieldset><legend>Serviços</legend><div class="choices" id="servicos"></div><span class="error" id="erro-servico" data-error="servico" role="alert"></span>
-            <div id="campo-endereco" hidden><div class="field"><label for="endereco">Endereço para buscar o pet</label><input type="text" id="endereco" name="endereco" aria-describedby="erro-endereco" maxlength="120" autocomplete="street-address"><span class="error" id="erro-endereco" data-error="endereco" role="alert"></span></div></div>
-          </fieldset>
-          <fieldset><legend>Dia e horário</legend><div class="field"><label for="data">Data</label><input type="date" id="data" name="data" aria-describedby="erro-data" ><span class="error" id="erro-data" data-error="data" role="alert"></span></div><div class="slots" id="horarios" role="radiogroup" aria-label="Horários"></div><span class="error" id="erro-hora" data-error="hora" role="alert"></span></fieldset>
-          <fieldset><legend>Tutor</legend><div class="field"><label for="tutor">Seu nome</label><input type="text" id="tutor" name="tutor" aria-describedby="erro-tutor" maxlength="60" autocomplete="name"><span class="error" id="erro-tutor" data-error="tutor" role="alert"></span></div><div class="field"><label for="telefone">Telefone com DDD</label><input type="tel" id="telefone" name="telefone" aria-describedby="erro-telefone" autocomplete="tel-national" inputmode="numeric"><span class="error" id="erro-telefone" data-error="telefone" role="alert"></span></div></fieldset>
-        </div>
-        <aside class="summary"><h2>Resumo</h2><dl id="resumo"></dl><p class="sum"><span>Total</span><span id="total"></span></p><p class="hint">Pagamento no dia, na loja.</p><button class="btn" type="submit">Confirmar agendamento</button></aside>
-      </form></div></section>
-    </div>
-    <div id="sucesso" class="wrap done" hidden>
-      <span class="tick" data-icon="check"></span><h1 tabindex="-1">Horário marcado</h1><p id="sucesso-texto"></p>
-      <div class="row"><button id="baixar-ics" class="btn" type="button">Pôr na minha agenda</button><a class="btn ghost" href="meus-agendamentos.html">Ver meus agendamentos</a></div>
-    </div>
+      <section class="block"><div class="wrap"><ol id="etapas" class="stepper"><li><button type="button"><span>1</span> Pet</button></li><li><button type="button"><span>2</span> Serviços</button></li><li><button type="button"><span>3</span> Dia e horário</button></li><li><button type="button"><span>4</span> Seus dados</button></li></ol>
+      <form id="form-agenda" class="booking-grid" novalidate><div>
+        <fieldset data-step><legend tabindex="-1">Quem vem?</legend>
+          <div id="pets-salvos" hidden><p class="hint">Toque em um pet salvo ou preencha abaixo.</p><div class="choices"></div></div>
+          <div class="pair"><div class="field"><label for="especie">Cachorro ou gato?</label><select id="especie" name="especie"><option>Cachorro</option><option>Gato</option></select></div><div class="field"><label for="pet">Nome do pet</label><input type="text" id="pet" name="pet" aria-describedby="erro-pet" maxlength="40" autocomplete="off"><span class="error" id="erro-pet" data-error="pet" role="alert"></span></div></div>
+          <p class="label" id="rotulo-porte">Porte</p><div class="choices" role="radiogroup" aria-labelledby="rotulo-porte"><label class="choice"><input type="radio" name="porte" value="pequeno"><span><b>Pequeno</b><small>até 10 kg</small></span></label><label class="choice"><input type="radio" name="porte" value="medio"><span><b>Médio</b><small>10 a 25 kg</small></span></label><label class="choice"><input type="radio" name="porte" value="grande"><span><b>Grande</b><small>mais de 25 kg</small></span></label></div><span class="error" data-error="porte" role="alert"></span>
+          <label class="check"><input type="checkbox" name="temAlergia"> Possui alguma alergia</label>
+          <div id="campo-alergia" hidden><div class="field"><label for="alergia">Descreva a alergia</label><input type="text" id="alergia" name="alergia" aria-describedby="erro-alergia" maxlength="120"><span class="error" id="erro-alergia" data-error="alergia" role="alert"></span></div></div></fieldset>
+        <fieldset data-step hidden><legend tabindex="-1">O que vamos fazer?</legend>
+          <div class="choices wide"><label class="choice"><input type="checkbox" name="servico" value="banho"><span><b>Banho</b><small data-price="banho"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="tosa"><span><b>Tosa</b><small data-price="tosa"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="hidratacao"><span><b>Hidratação</b><small data-price="hidratacao"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="corte-unhas"><span><b>Corte de unhas</b><small data-price="corte-unhas"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="escovacao-dental"><span><b>Escovação dental</b><small data-price="escovacao-dental"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="veterinario"><span><b>Veterinário</b><small data-price="veterinario"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="vacina"><span><b>Vacina</b><small data-price="vacina"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="adestramento"><span><b>Adestramento</b><small data-price="adestramento"></small></span></label><label class="choice"><input type="checkbox" name="servico" value="taxidog"><span><b>TaxiDog</b><small data-price="taxidog"></small></span></label></div><span class="error" data-error="servico" role="alert"></span>
+          <div id="campo-endereco" hidden><div class="field"><label for="endereco">Endereço para buscar o pet</label><input type="text" id="endereco" name="endereco" aria-describedby="erro-endereco" maxlength="120" autocomplete="street-address"><span class="error" id="erro-endereco" data-error="endereco" role="alert"></span></div></div></fieldset>
+        <fieldset data-step hidden><legend tabindex="-1">Quando?</legend>
+          <div class="when-grid"><div><div id="calendario" class="calendar"></div><span class="error" data-error="data" role="alert"></span></div>
+          <div><div id="horarios" role="radiogroup" aria-label="Horários"></div><span class="error" data-error="hora" role="alert"></span></div></div></fieldset>
+        <fieldset data-step hidden><legend tabindex="-1">Como falamos com você?</legend><div class="field"><label for="tutor">Seu nome</label><input type="text" id="tutor" name="tutor" aria-describedby="erro-tutor" maxlength="60" autocomplete="name"><span class="error" id="erro-tutor" data-error="tutor" role="alert"></span></div><div class="field"><label for="telefone">Telefone com DDD</label><input type="tel" id="telefone" name="telefone" aria-describedby="erro-telefone" autocomplete="tel-national" inputmode="numeric"><span class="error" id="erro-telefone" data-error="telefone" role="alert"></span></div></fieldset>
+        <div class="row"><button type="button" id="voltar" class="btn ghost" hidden>Voltar</button><button type="submit" id="avancar" class="btn">Continuar</button></div></div>
+        <aside class="summary"><h2>Resumo</h2><dl id="resumo"></dl><p class="sum"><span>Total</span><span id="total"></span></p><p class="hint">Pagamento no dia, na loja.</p></aside>
+      </form></div></section></div>
+    <div id="sucesso" class="wrap done" hidden><span class="tick"></span><h1 tabindex="-1">Horário marcado</h1><p id="sucesso-texto"></p>
+      <div class="row"><button id="baixar-ics" class="btn" type="button">Pôr na minha agenda</button><button id="guardar-pet" class="btn ghost" type="button">Guardar em Meus pets</button><a class="btn ghost" href="meus-agendamentos.html">Ver meus horários</a></div></div>
   </main>
-  <script>PetLayout.footer()</script>
-  <script src="js/data.js"></script>
-  <script src="js/pages.js"></script>
+<footer class="site-footer"><div class="wrap footer-grid">
+    <div><h2>Pet Shop Mania</h2><p>Seu cachorro sai um gato. O gato, mais gato ainda.</p></div>
+    <div><h2>Contato</h2><ul><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg> Av. Tchurusbango Tchurusbengue, 66, São Paulo</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.500 5-2.200 1.500a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/></svg> (11) 0000-0000</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Segunda a sábado, das 10h às 18h</li></ul></div>
+    <div><h2>Sobre</h2><ul><li><a href="sobre.html">Como foi feito</a></li><li><a href="painel.html">Painel da equipe</a></li><li><a href="privacidade.html">Privacidade e termos</a></li><li><a href="https://github.com/timtou15/Timtim-Portfolio/tree/main/projetos">Código no GitHub</a></li></ul></div>
+  </div><p class="wrap copyright">© 2023–2026 Luiz Cabral. Projeto de portfólio.</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

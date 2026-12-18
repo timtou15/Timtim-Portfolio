@@ -1,0 +1,38 @@
+/* Gerado por build.mjs. */
+const CACHE = 'celulares-e-cia@9c164611f4';
+const FILES = [
+  "index.html",
+  "produtos.html",
+  "produto.html",
+  "monte-seu-pc.html",
+  "comparar.html",
+  "carrinho.html",
+  "finalizar.html",
+  "pedidos.html",
+  "favoritos.html",
+  "sobre.html",
+  "contato.html",
+  "privacidade.html",
+  "manifest.webmanifest",
+  "../shared/css/base.css",
+  "../shared/js/dom.js",
+  "../shared/js/shell.js",
+  "css/style.css",
+  "js/core.js",
+  "js/icons.js",
+  "js/pages/carrinho.js",
+  "js/pages/comparar.js",
+  "js/pages/contato.js",
+  "js/pages/favoritos.js",
+  "js/pages/finalizar.js",
+  "js/pages/index.js",
+  "js/pages/monte-seu-pc.js",
+  "js/pages/pedidos.js",
+  "js/pages/produto.js",
+  "js/pages/produtos.js",
+  "js/pages/simples.js",
+  "js/products.js",
+  "js/state.js",
+  "js/ui.js"
+];
+importScripts('../shared/js/sw-core.js');

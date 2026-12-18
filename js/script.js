@@ -86,9 +86,9 @@ const translations = {
         "projects.pokemon.desc": "Aplicação web que consome a PokéAPI para explorar mais de 1.300 Pokémon e formas, com busca por nome ou número, filtros por tipo, geração e estatísticas, favoritos, evoluções, movimentos, times, simulador de batalha, gráfico radar e modo offline.",
         "projects.portfolio.name": "Este portfólio",
         "projects.portfolio.desc": "Site pessoal com navegação animada entre seções, tema claro e escuro, cinco cores de destaque e conteúdo em português e inglês, tudo sem frameworks.",
-        "projects.petshop.desc": "Site de pet shop com agendamento online: mostra só os horários em que cabe o atendimento, calcula o preço por porte e permite remarcar, cancelar e salvar na agenda.",
+        "projects.petshop.desc": "Agendamento em etapas com calendário próprio, perfis dos pets com vacinas e painel da equipe com arrastar e soltar e gráficos. Funciona sem internet.",
         "projects.store.name": "Loja de hardware",
-        "projects.store.desc": "Loja de demonstração com 44 produtos, busca e filtros, favoritos, carrinho com cupom e promoção, entrega pelo CEP e acompanhamento do pedido.",
+        "projects.store.desc": "Loja de demonstração com 67 produtos, montador de PC que confere a compatibilidade, comparador, busca que aceita erro de digitação e carrinho completo.",
 
         "contact.title": "Contato",
         "contact.questions": "VAMOS CONVERSAR?",
@@ -196,9 +196,9 @@ const translations = {
         "projects.pokemon.desc": "Web app built on the PokéAPI to explore 1,300+ Pokémon and forms, with search by name or number, filters by type, generation and stats, favorites, evolutions, moves, teams, a battle simulator, radar charts and offline mode.",
         "projects.portfolio.name": "This portfolio",
         "projects.portfolio.desc": "Personal website with animated section navigation, light and dark themes, five accent colors and content in Portuguese and English, all without frameworks.",
-        "projects.petshop.desc": "Pet shop site with online booking: it only offers slots long enough for the visit, prices by pet size, and lets you reschedule, cancel or save to your calendar. In Portuguese.",
+        "projects.petshop.desc": "Step-by-step booking with a custom calendar, pet profiles with vaccines, and a staff board with drag and drop and charts. Works offline. In Portuguese.",
         "projects.store.name": "Hardware store",
-        "projects.store.desc": "Demo store with 44 products, search and filters, favorites, a cart with coupons and deals, postal code lookup and order tracking. In Portuguese.",
+        "projects.store.desc": "Demo store with 67 products, a PC builder that checks compatibility, product comparison, typo-tolerant search and a full cart. In Portuguese.",
 
         "contact.title": "Contact Me",
         "contact.questions": "LET'S TALK?",
@@ -381,20 +381,23 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 });
 
 /* ============================= Contact Form ============================= */
-// FormSubmit can take several seconds to answer, so the visitor never waits for it:
-// the form clears on click and the delivery goes on in the background.
+// The visitor never waits for the mail service: the form clears on click and the
+// delivery goes on in the background. Web3Forms goes first; FormSubmit, which can take
+// a minute to answer, is the second path.
 // The text only says "delivered" after the service confirms it, and comes back if it fails.
 // Without JavaScript the form still posts to the regular FormSubmit URL.
 const contactForm = document.getElementById("contact-form");
 const CONTACT_EMAIL = "luizgomescabral3@gmail.com";
 const CONTACT_FIELDS = ["name", "email", "subject", "message"];
+// Public by design: it only lets a page send messages to the owner's inbox
+const WEB3FORMS_KEY = "";
 let lastDelivery = 0;
 
 // Opens the connection as soon as the visitor touches the form
 contactForm.addEventListener("focusin", () => {
     const link = document.createElement("link");
     link.rel = "preconnect";
-    link.href = "https://formsubmit.co";
+    link.href = WEB3FORMS_KEY ? "https://api.web3forms.com" : "https://formsubmit.co";
     link.crossOrigin = "anonymous";
     document.head.appendChild(link);
 }, { once: true });
@@ -435,6 +438,42 @@ function showDeliveryError(status, payload, err) {
     status.append(alternative, " · ", link);
 }
 
+// FormData keeps this a "simple" request, so the browser needs no CORS preflight.
+// keepalive lets it finish even if the visitor closes the page.
+async function post(url, body, limit) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(new DOMException("timeout", "TimeoutError")), limit);
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body,
+            keepalive: true,
+            signal: controller.signal
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+async function deliver(payload) {
+    if (WEB3FORMS_KEY) {
+        const body = new FormData();
+        body.append("access_key", WEB3FORMS_KEY);
+        body.append("from_name", "Portfólio");
+        CONTACT_FIELDS.forEach(name => body.append(name, payload.get(name)));
+        try {
+            await post("https://api.web3forms.com/submit", body, 15000);
+            return;
+        } catch (err) {
+            console.warn("Web3Forms:", err);
+        }
+    }
+    await post(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), payload, 60000);
+}
+
 contactForm.addEventListener("submit", async e => {
     e.preventDefault();
     const status = contactForm.querySelector(".form-status");
@@ -446,20 +485,10 @@ contactForm.addEventListener("submit", async e => {
     status.className = "form-status sending";
     status.textContent = translations[currentLanguage]["form.sending"];
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(new DOMException("timeout", "TimeoutError")), 60000);
+    // Only robots fill the hidden field
+    if (payload.get("_honey")) return;
     try {
-        // FormData keeps this a "simple" request, so the browser needs no CORS preflight.
-        // keepalive lets it finish even if the visitor closes the page.
-        const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
-            method: "POST",
-            headers: { "Accept": "application/json" },
-            body: payload,
-            keepalive: true,
-            signal: controller.signal
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
+        await deliver(payload);
         if (delivery === lastDelivery) {
             status.className = "form-status ok";
             status.textContent = translations[currentLanguage]["form.success"];
@@ -470,8 +499,6 @@ contactForm.addEventListener("submit", async e => {
         const fields = CONTACT_FIELDS.map(name => contactForm.elements[name]);
         if (fields.every(field => !field.value)) fields.forEach(field => { field.value = payload.get(field.name); });
         showDeliveryError(status, payload, err);
-    } finally {
-        clearTimeout(timeout);
     }
 });
 

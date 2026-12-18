@@ -1,0 +1,44 @@
+/* Base comum: reset, acessibilidade, diálogos, avisos e transição entre páginas.
+   As cores vêm das variáveis definidas em cada site. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .28s; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 110px; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+h1:focus { outline: 0; }
+.wrap { width: min(var(--wrap, 1180px), 100% - 2.5rem); margin-inline: auto; }
+.icon { width: 1.35em; height: 1.35em; flex: none; vertical-align: -.3em; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--text); color: var(--bg); padding: .6rem 1rem; z-index: 50; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+
+.error { color: var(--danger); font-weight: 600; font-size: .94rem; display: block; }
+.error:empty { display: none; }
+[aria-invalid=true] { border-color: var(--danger) !important; }
+
+#offline { background: var(--text); color: var(--bg); text-align: center; padding: .5rem 1rem; font-size: .93rem; }
+
+dialog { border: 0; padding: 0; background: var(--panel); color: var(--text); max-width: calc(100vw - 2rem); max-height: calc(100dvh - 2rem); }
+dialog::backdrop { background: rgb(10 6 4 / .6); }
+dialog[open] { animation: rise .2s ease-out; }
+@keyframes rise { from { opacity: 0; translate: 0 12px; } }
+
+.toast { position: fixed; bottom: 1.25rem; left: 50%; translate: -50% 180%; display: flex; gap: 1rem; align-items: center; width: max-content; max-width: calc(100vw - 2rem); background: var(--text); color: var(--bg); padding: .7rem 1.2rem; border-radius: 10px; transition: translate .25s; z-index: 60; visibility: hidden; }
+.toast.show { translate: -50% 0; visibility: visible; }
+.toast a, .toast button { background: none; border: 0; padding: .4rem 0; color: inherit; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

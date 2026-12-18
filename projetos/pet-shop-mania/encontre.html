@@ -5,39 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nos encontre | Pet Shop Mania</title>
   <meta name="description" content="Endereço, horário e contato do Pet Shop Mania.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Nos encontre | Pet Shop Mania">
   <meta property="og:description" content="Endereço, horário e contato do Pet Shop Mania.">
+  <meta property="og:image" content="https://timtou15.github.io/Timtim-Portfolio/images/portfolio/pet-shop-mania.jpg">
+  <meta name="theme-color" content="#f7941d">
   <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="apple-touch-icon" href="images/logo-para-head.webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tema');if(t)return t}catch{}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../shared/css/base.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/layout.js"></script>
+  <script type="module" blocking="render" src="js/pages/encontre.js"></script>
 </head>
 <body>
-  <script>PetLayout.header()</script>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-bar">Site de demonstração: o pet shop é fictício e o que você digitar fica só no seu navegador. <a href="../../index.html#portfolio">Voltar ao portfólio</a></p>
+  <p id="offline" role="status" hidden>Você está sem internet. O site continua funcionando com o que já foi carregado.</p>
+  <header class="site-header"><div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="images/logo-para-head.webp" alt="" width="40" height="40"><span>Pet Shop Mania</span></a>
+    <nav id="menu" class="menu" aria-label="Principal"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="agendamento.html">Agendar</a><a href="meus-agendamentos.html">Meus horários</a><a href="meus-pets.html">Meus pets</a><a href="painel.html">Painel</a><a href="encontre.html" aria-current="page">Nos encontre</a></nav>
+    <button type="button" class="round" data-theme-toggle aria-label="Trocar tema"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+    <button class="round menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></header>
   <main id="conteudo">
     <div class="page-head"><div class="wrap"><h1>Nos encontre</h1><p>É perto de todo mundo. Pelo menos na nossa imaginação.</p></div></div>
-    <section class="block"><div class="wrap two">
-      <div><h2>Informações</h2><ul class="info">
-        <li><span data-icon="pin"></span> Av. Tchurusbango Tchurusbengue, 66, São Paulo</li>
-        <li><span data-icon="phone"></span> (11) 0000-0000</li>
-        <li><span data-icon="mail"></span> contato@petshopmania.example</li>
-        <li><span data-icon="clock"></span> Segunda a sábado, das 10h às 18h</li></ul>
-        <span class="open-tag" data-open></span></div>
-      <div><iframe title="Mapa do bairro da Liberdade, em São Paulo" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6450%2C-23.5690%2C-46.6250%2C-23.5510&amp;layer=mapnik"></iframe><p class="hint">O endereço é inventado. O mapa mostra a Liberdade, em São Paulo.</p></div>
-    </div></section>
-    <section class="block cream"><div class="wrap two">
-      <div><h2>O que você tem a dizer?</h2><p class="lead">Dúvida, elogio ou bronca.</p></div>
-      <form id="form-contato">
-        <div class="field"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" required maxlength="60" autocomplete="name"></div>
+
+    <section class="block"><div class="wrap two"><div><h2>Informações</h2><ul class="info"><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg> Av. Tchurusbango Tchurusbengue, 66, São Paulo</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.500 5-2.200 1.500a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/></svg> (11) 0000-0000</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg> contato@petshopmania.example</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Segunda a sábado, das 10h às 18h</li></ul><span class="open-tag" data-open></span></div>
+      <div><iframe title="Mapa do bairro da Liberdade, em São Paulo" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6450%2C-23.5690%2C-46.6250%2C-23.5510&amp;layer=mapnik"></iframe><p class="hint">O endereço é inventado. O mapa mostra a Liberdade, em São Paulo.</p></div></div></section>
+    <section class="block cream"><div class="wrap two"><div><h2>O que você tem a dizer?</h2><p class="lead">Dúvida, elogio ou bronca.</p></div>
+      <form id="form-contato"><div class="field"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" required maxlength="60" autocomplete="name"></div>
         <div class="field"><label for="email">E-mail (opcional)</label><input type="email" id="email" name="email" autocomplete="email"></div>
         <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" required maxlength="1000"></textarea></div>
-        <button class="btn" type="submit">Enviar mensagem</button><p id="contato-ok" role="status"></p>
-      </form></div></section>
+        <button class="btn" type="submit">Enviar mensagem</button><p id="contato-ok" role="status"></p></form></div></section>
   </main>
-  <script>PetLayout.footer()</script>
-  <script src="js/data.js"></script>
-  <script src="js/pages.js"></script>
+<footer class="site-footer"><div class="wrap footer-grid">
+    <div><h2>Pet Shop Mania</h2><p>Seu cachorro sai um gato. O gato, mais gato ainda.</p></div>
+    <div><h2>Contato</h2><ul><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg> Av. Tchurusbango Tchurusbengue, 66, São Paulo</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.500 5-2.200 1.500a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/></svg> (11) 0000-0000</li><li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Segunda a sábado, das 10h às 18h</li></ul></div>
+    <div><h2>Sobre</h2><ul><li><a href="sobre.html">Como foi feito</a></li><li><a href="painel.html">Painel da equipe</a></li><li><a href="privacidade.html">Privacidade e termos</a></li><li><a href="https://github.com/timtou15/Timtim-Portfolio/tree/main/projetos">Código no GitHub</a></li></ul></div>
+  </div><p class="wrap copyright">© 2023–2026 Luiz Cabral. Projeto de portfólio.</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
