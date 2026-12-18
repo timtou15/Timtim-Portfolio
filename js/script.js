@@ -76,7 +76,7 @@ const translations = {
         "portfolio.done": "Concluído",
         "portfolio.wip": "Em construção",
         "portfolio.code": "Código",
-        "portfolio.codeSoon": "Código em breve",
+        "portfolio.demo": "Ver demo",
         "portfolio.more": "Ver tudo no GitHub",
 
         "projects.caseguard.desc": "Console de operações de suporte e risco: fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, calibração de qualidade e trilha de auditoria. Dados 100% sintéticos.",
@@ -182,7 +182,7 @@ const translations = {
         "portfolio.done": "Completed",
         "portfolio.wip": "In progress",
         "portfolio.code": "Code",
-        "portfolio.codeSoon": "Code coming soon",
+        "portfolio.demo": "Live demo",
         "portfolio.more": "See everything on GitHub",
 
         "projects.caseguard.desc": "Support and risk operations console: case queue with SLA tracking, explainable AML/KYC risk engine, sanctions screening, QA calibration and audit trail. 100% synthetic data.",
