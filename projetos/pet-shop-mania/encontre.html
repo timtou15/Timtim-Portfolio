@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos encontre | Pet Shop Mania</title>
+  <meta name="description" content="Endereço, horário e contato do Pet Shop Mania.">
+  <meta property="og:title" content="Nos encontre | Pet Shop Mania">
+  <meta property="og:description" content="Endereço, horário e contato do Pet Shop Mania.">
+  <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+  <script>PetLayout.header()</script>
+  <main id="conteudo">
+    <div class="page-head"><div class="wrap"><h1>Nos encontre</h1><p>É perto de todo mundo. Pelo menos na nossa imaginação.</p></div></div>
+    <section class="block"><div class="wrap two">
+      <div><h2>Informações</h2><ul class="info">
+        <li><span data-icon="pin"></span> Av. Tchurusbango Tchurusbengue, 66, São Paulo</li>
+        <li><span data-icon="phone"></span> (11) 0000-0000</li>
+        <li><span data-icon="mail"></span> contato@petshopmania.example</li>
+        <li><span data-icon="clock"></span> Segunda a sábado, das 10h às 18h</li></ul>
+        <span class="open-tag" data-open></span></div>
+      <div><iframe title="Mapa do bairro da Liberdade, em São Paulo" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-46.6450%2C-23.5690%2C-46.6250%2C-23.5510&amp;layer=mapnik"></iframe><p class="hint">O endereço é inventado. O mapa mostra a Liberdade, em São Paulo.</p></div>
+    </div></section>
+    <section class="block cream"><div class="wrap two">
+      <div><h2>O que você tem a dizer?</h2><p class="lead">Dúvida, elogio ou bronca.</p></div>
+      <form id="form-contato">
+        <div class="field"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" required maxlength="60" autocomplete="name"></div>
+        <div class="field"><label for="email">E-mail (opcional)</label><input type="email" id="email" name="email" autocomplete="email"></div>
+        <div class="field"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" required maxlength="1000"></textarea></div>
+        <button class="btn" type="submit">Enviar mensagem</button><p id="contato-ok" role="status"></p>
+      </form></div></section>
+  </main>
+  <script>PetLayout.footer()</script>
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

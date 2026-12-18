@@ -86,9 +86,9 @@ const translations = {
         "projects.pokemon.desc": "Aplicação web que consome a PokéAPI para explorar mais de 1.300 Pokémon e formas, com busca por nome ou número, filtros por tipo, geração e estatísticas, favoritos, evoluções, movimentos, times, simulador de batalha, gráfico radar e modo offline.",
         "projects.portfolio.name": "Este portfólio",
         "projects.portfolio.desc": "Site pessoal com navegação animada entre seções, tema claro e escuro, cinco cores de destaque e conteúdo em português e inglês, tudo sem frameworks.",
-        "projects.petshop.desc": "Site institucional para pet shop, com agendamento, apresentação de serviços e localização.",
+        "projects.petshop.desc": "Site de pet shop com agendamento online: mostra só os horários em que cabe o atendimento, calcula o preço por porte e permite remarcar, cancelar e salvar na agenda.",
         "projects.store.name": "Loja de hardware",
-        "projects.store.desc": "Página de e-commerce para placas de vídeo, com vitrine de produtos, carrinho e destaque de promoções.",
+        "projects.store.desc": "Loja de demonstração com 44 produtos, busca e filtros, favoritos, carrinho com cupom e promoção, entrega pelo CEP e acompanhamento do pedido.",
 
         "contact.title": "Contato",
         "contact.questions": "VAMOS CONVERSAR?",
@@ -196,9 +196,9 @@ const translations = {
         "projects.pokemon.desc": "Web app built on the PokéAPI to explore 1,300+ Pokémon and forms, with search by name or number, filters by type, generation and stats, favorites, evolutions, moves, teams, a battle simulator, radar charts and offline mode.",
         "projects.portfolio.name": "This portfolio",
         "projects.portfolio.desc": "Personal website with animated section navigation, light and dark themes, five accent colors and content in Portuguese and English, all without frameworks.",
-        "projects.petshop.desc": "Pet shop website with appointment booking, services overview and location.",
+        "projects.petshop.desc": "Pet shop site with online booking: it only offers slots long enough for the visit, prices by pet size, and lets you reschedule, cancel or save to your calendar. In Portuguese.",
         "projects.store.name": "Hardware store",
-        "projects.store.desc": "E-commerce page for graphics cards, with a product showcase, cart and featured deals.",
+        "projects.store.desc": "Demo store with 44 products, search and filters, favorites, a cart with coupons and deals, postal code lookup and order tracking. In Portuguese.",
 
         "contact.title": "Contact Me",
         "contact.questions": "LET'S TALK?",

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar horário | Pet Shop Mania</title>
+  <meta name="description" content="Escolha o serviço, o dia e o horário para o seu pet.">
+  <meta property="og:title" content="Agendar horário | Pet Shop Mania">
+  <meta property="og:description" content="Escolha o serviço, o dia e o horário para o seu pet.">
+  <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+  <script>PetLayout.header()</script>
+  <main id="conteudo">
+    <div id="agenda">
+    <div class="page-head"><div class="wrap"><h1 id="titulo-agenda">Agendar horário</h1><p>Atendemos de segunda a sábado, das 10h às 18h.</p></div></div>
+
+      <section class="block"><div class="wrap"><form id="form-agenda" class="booking-grid" novalidate>
+        <div>
+          <fieldset><legend>Seu pet</legend>
+            <div class="field"><label for="especie">Cachorro ou gato?</label><select id="especie" name="especie"><option>Cachorro</option><option>Gato</option></select></div>
+            <div class="field"><label for="pet">Nome do pet</label><input type="text" id="pet" name="pet" aria-describedby="erro-pet" maxlength="40" autocomplete="off"><span class="error" id="erro-pet" data-error="pet" role="alert"></span></div>
+            <div class="choices" id="portes" role="radiogroup" aria-label="Porte"></div><span class="error" id="erro-porte" data-error="porte" role="alert"></span>
+            <label class="check"><input type="checkbox" name="temAlergia"> Possui alguma alergia</label>
+            <div id="campo-alergia" hidden><div class="field"><label for="alergia">Descreva a alergia</label><input type="text" id="alergia" name="alergia" aria-describedby="erro-alergia" maxlength="120"><span class="error" id="erro-alergia" data-error="alergia" role="alert"></span></div></div>
+          </fieldset>
+          <fieldset><legend>Serviços</legend><div class="choices" id="servicos"></div><span class="error" id="erro-servico" data-error="servico" role="alert"></span>
+            <div id="campo-endereco" hidden><div class="field"><label for="endereco">Endereço para buscar o pet</label><input type="text" id="endereco" name="endereco" aria-describedby="erro-endereco" maxlength="120" autocomplete="street-address"><span class="error" id="erro-endereco" data-error="endereco" role="alert"></span></div></div>
+          </fieldset>
+          <fieldset><legend>Dia e horário</legend><div class="field"><label for="data">Data</label><input type="date" id="data" name="data" aria-describedby="erro-data" ><span class="error" id="erro-data" data-error="data" role="alert"></span></div><div class="slots" id="horarios" role="radiogroup" aria-label="Horários"></div><span class="error" id="erro-hora" data-error="hora" role="alert"></span></fieldset>
+          <fieldset><legend>Tutor</legend><div class="field"><label for="tutor">Seu nome</label><input type="text" id="tutor" name="tutor" aria-describedby="erro-tutor" maxlength="60" autocomplete="name"><span class="error" id="erro-tutor" data-error="tutor" role="alert"></span></div><div class="field"><label for="telefone">Telefone com DDD</label><input type="tel" id="telefone" name="telefone" aria-describedby="erro-telefone" autocomplete="tel-national" inputmode="numeric"><span class="error" id="erro-telefone" data-error="telefone" role="alert"></span></div></fieldset>
+        </div>
+        <aside class="summary"><h2>Resumo</h2><dl id="resumo"></dl><p class="sum"><span>Total</span><span id="total"></span></p><p class="hint">Pagamento no dia, na loja.</p><button class="btn" type="submit">Confirmar agendamento</button></aside>
+      </form></div></section>
+    </div>
+    <div id="sucesso" class="wrap done" hidden>
+      <span class="tick" data-icon="check"></span><h1 tabindex="-1">Horário marcado</h1><p id="sucesso-texto"></p>
+      <div class="row"><button id="baixar-ics" class="btn" type="button">Pôr na minha agenda</button><a class="btn ghost" href="meus-agendamentos.html">Ver meus agendamentos</a></div>
+    </div>
+  </main>
+  <script>PetLayout.footer()</script>
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

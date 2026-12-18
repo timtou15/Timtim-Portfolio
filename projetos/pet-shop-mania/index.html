@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Shop Mania: banho, tosa, veterinário e TaxiDog</title>
+  <meta name="description" content="Banho, tosa, veterinário e TaxiDog com agendamento online. Projeto de demonstração.">
+  <meta property="og:title" content="Pet Shop Mania: banho, tosa, veterinário e TaxiDog">
+  <meta property="og:description" content="Banho, tosa, veterinário e TaxiDog com agendamento online. Projeto de demonstração.">
+  <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+  <script>PetLayout.header()</script>
+  <main id="conteudo">
+    <section class="hero"><div class="wrap">
+      <div>
+        <h1>Seu cachorro sai <em>um gato</em></h1>
+        <p>Banho, tosa, veterinário e carona para o seu pet. Você vê o preço antes de marcar.</p>
+        <div class="row"><a class="btn" href="agendamento.html">Agendar horário</a><a class="btn ghost" href="servicos.html">Ver serviços</a></div>
+        <span class="open-tag" data-open></span>
+      </div>
+      <img src="images/hero1.webp" alt="Filhote de pelo dourado, de boca aberta" width="1500" height="924">
+    </div></section>
+    <section class="block cream"><div class="wrap">
+      <h2>Tudo que fazemos de melhor</h2><p class="lead">Escolha um serviço ou junte vários na mesma visita.</p>
+      <div class="services" data-services="short"></div>
+    </div></section>
+    <section class="block"><div class="wrap">
+      <h2>Como funciona</h2><p class="lead">Tudo pelo site, do horário ao cancelamento.</p>
+      <ol class="steps">
+        <li><h3>Conte sobre o pet</h3><p>Nome, porte e se ele tem alguma alergia.</p></li>
+        <li><h3>Escolha o horário</h3><p>A agenda só libera horários em que cabe o atendimento inteiro.</p></li>
+        <li><h3>Traga ou chame o TaxiDog</h3><p>Mudou de ideia? Remarque ou cancele em <a href="meus-agendamentos.html">Meus agendamentos</a>.</p></li>
+      </ol>
+    </div></section>
+    <section class="block cream"><div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <details><summary>Vocês atendem gatos?</summary><p>Sim. Na hora de agendar, escolha Gato.</p></details>
+      <details><summary>Posso marcar banho e tosa juntos?</summary><p>Pode. A agenda soma o tempo dos dois e só libera horários em que cabe tudo.</p></details>
+      <details><summary>Meu pet tem alergia. Como aviso?</summary><p>Marque a opção de alergia no agendamento e descreva o que ele não pode usar.</p></details>
+      <details><summary>Dá para cancelar?</summary><p>Dá, em Meus agendamentos, sem custo.</p></details>
+    </div></section>
+  </main>
+  <script>PetLayout.footer()</script>
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

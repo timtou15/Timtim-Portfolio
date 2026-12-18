@@ -1300,3 +1300,9 @@ a.project-link:hover {
 .form-status.ok, .form-status.sending { color: #15803d; }
 .form-status.error { color: #b91c1c; }
 .form-status a { color: var(--skin-color, #b91c1c); text-decoration: underline; }
+
+/* The whole project card opens the demo; the other links stay clickable above it */
+.project-card { position: relative; }
+.project-link { position: relative; z-index: 2; }
+.project-link.main { position: static; }
+.project-link.main::after { content: ""; position: absolute; inset: 0; z-index: 1; }

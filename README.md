@@ -11,6 +11,8 @@ Portfólio pessoal de **Luiz Carlos Gomes Cabral (Timtim)**, engenheiro da compu
 | --- | --- | --- | --- |
 | **CaseGuard**: console de operações de suporte e risco (fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, QA e trilha de auditoria) | 🚧 Em construção | JavaScript (ES Modules), Node.js test runner | [demo](https://timtou15.github.io/caseguard/) · [código](https://github.com/timtou15/caseguard) |
 | **Explorador Pokémon**: explore mais de 1.300 Pokémon e formas com busca, filtros, evoluções, times, batalha e modo offline | ✅ Concluído | React, TypeScript, Tailwind CSS, Vite, PokéAPI | [demo](https://timtou15.github.io/pokemon-explorer-project/) · [código](https://github.com/timtou15/pokemon-explorer-project) |
+| **Pet Shop Mania**: site de pet shop com agendamento online, preço por porte, remarcação e cancelamento | ✅ Concluído | HTML, CSS, JavaScript | [demo](https://timtou15.github.io/Timtim-Portfolio/projetos/pet-shop-mania/) · [código](projetos/pet-shop-mania) |
+| **Celulares & Cia**: loja de demonstração com busca, filtros, carrinho, cupom, CEP e acompanhamento de pedido | ✅ Concluído | HTML, CSS, JavaScript | [demo](https://timtou15.github.io/Timtim-Portfolio/projetos/celulares-e-cia/) · [código](projetos/celulares-e-cia) |
 | **Este portfólio** | ✅ Concluído | HTML, CSS, JavaScript | [código](https://github.com/timtou15/Timtim-Portfolio) |
 
 ## Recursos / Features

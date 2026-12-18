@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produtos | Celulares &amp; Cia</title>
+  <meta name="description" content="Catálogo com busca e filtros por categoria, marca e preço.">
+  <meta property="og:title" content="Produtos | Celulares &amp; Cia">
+  <meta property="og:description" content="Catálogo com busca e filtros por categoria, marca e preço.">
+  <link rel="icon" href="images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+</head>
+<body>
+  <script>Store.header()</script>
+  <main id="conteudo">
+    <div class="wrap page-head"><h1 id="titulo-catalogo">Produtos</h1></div>
+    <div class="wrap">
+      <form id="filtros" class="filters">
+        <div><label for="busca">Buscar</label><input id="busca" name="busca" type="text" maxlength="60" autocomplete="off"></div>
+        <div><label for="categoria">Categoria</label><select id="categoria" name="categoria"></select></div>
+        <div><label for="marca">Marca</label><select id="marca" name="marca"></select></div>
+        <div><label for="preco">Preço</label><select id="preco" name="preco"><option value="">Qualquer</option><option value="500">Até R$ 500</option><option value="2500">Até R$ 2.500</option><option value="5000">Até R$ 5.000</option><option value="15000">Até R$ 15.000</option></select></div>
+        <div><label for="ordem">Ordenar</label><select id="ordem" name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div>
+      </form>
+      <div class="result-bar"><span id="contagem" role="status"></span><button type="button" class="linkish" data-clear>Limpar filtros</button></div>
+      <div id="catalogo" class="grid"></div>
+    </div>
+  </main>
+  <script>Store.footer()</script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

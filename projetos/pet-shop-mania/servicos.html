@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviços e preços | Pet Shop Mania</title>
+  <meta name="description" content="Banho, tosa, veterinário e TaxiDog, com preços por porte.">
+  <meta property="og:title" content="Serviços e preços | Pet Shop Mania">
+  <meta property="og:description" content="Banho, tosa, veterinário e TaxiDog, com preços por porte.">
+  <link rel="icon" href="images/logo-para-head.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/layout.js"></script>
+</head>
+<body>
+  <script>PetLayout.header()</script>
+  <main id="conteudo">
+    <div class="page-head"><div class="wrap"><h1>Serviços e preços</h1><p>O preço depende do porte do pet. Você vê o total antes de confirmar.</p></div></div>
+    <section class="block"><div class="wrap"><div class="services full" data-services="full"></div></div></section>
+    <section class="block cream"><div class="wrap">
+      <h2>Tabela por porte</h2><p class="lead">Pequeno até 10 kg, médio de 10 a 25 kg, grande acima de 25 kg.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de preços"><table><thead><tr><th scope="col">Serviço</th><th scope="col">Pequeno</th><th scope="col">Médio</th><th scope="col">Grande</th></tr></thead><tbody id="precos"></tbody></table></div>
+    </div></section>
+  </main>
+  <script>PetLayout.footer()</script>
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
