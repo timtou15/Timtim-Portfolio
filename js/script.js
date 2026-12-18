@@ -104,7 +104,8 @@ const translations = {
         "form.send": "Enviar mensagem",
         "form.sending": "Enviando...",
         "form.success": "Mensagem enviada! Obrigado, responderei em breve.",
-        "form.error": "Não foi possível enviar agora. Tente novamente ou escreva para luizgomescabral3@gmail.com.",
+        "form.error": "Não foi possível enviar pelo site agora.",
+        "form.fallback": "Enviar pelo meu e-mail",
 
         "switcher.colors": "Cores do tema"
     },
@@ -210,7 +211,8 @@ const translations = {
         "form.send": "Send message",
         "form.sending": "Sending...",
         "form.success": "Message sent! Thanks, I'll get back to you soon.",
-        "form.error": "Couldn't send right now. Please try again or email luizgomescabral3@gmail.com.",
+        "form.error": "Couldn't send through the site right now.",
+        "form.fallback": "Send from my email app",
 
         "switcher.colors": "Theme Colors"
     }
@@ -376,6 +378,7 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 // Sends through FormSubmit's AJAX endpoint so the visitor stays on the page.
 // Without JavaScript the form still posts to the regular FormSubmit URL.
 const contactForm = document.getElementById("contact-form");
+const CONTACT_EMAIL = "luizgomescabral3@gmail.com";
 contactForm.addEventListener("submit", async e => {
     e.preventDefault();
     const t = translations[currentLanguage];
@@ -403,7 +406,14 @@ contactForm.addEventListener("submit", async e => {
     } catch (err) {
         console.error("Contact form:", err);
         status.classList.add("error");
-        status.textContent = t["form.error"];
+        status.textContent = t["form.error"] + " ";
+        // Fallback: open the visitor's email app with the message already filled in
+        const data = new FormData(contactForm);
+        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""} <${data.get("email") || ""}>`;
+        const link = document.createElement("a");
+        link.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.get("subject") || "Contato pelo portfólio")}&body=${encodeURIComponent(body)}`;
+        link.textContent = `${t["form.fallback"]} (${CONTACT_EMAIL})`;
+        status.appendChild(link);
     } finally {
         button.disabled = false;
         button.textContent = t["form.send"];
