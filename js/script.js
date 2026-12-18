@@ -106,6 +106,8 @@ const translations = {
         "form.success": "Mensagem enviada! Obrigado, responderei em breve.",
         "form.error": "Não foi possível enviar pelo site agora.",
         "form.fallback": "Enviar pelo meu e-mail",
+        "form.reason": "Motivo",
+        "form.alternative": "Enviar pela página do FormSubmit",
 
         "switcher.colors": "Cores do tema"
     },
@@ -213,6 +215,8 @@ const translations = {
         "form.success": "Message sent! Thanks, I'll get back to you soon.",
         "form.error": "Couldn't send through the site right now.",
         "form.fallback": "Send from my email app",
+        "form.reason": "Reason",
+        "form.alternative": "Send through the FormSubmit page",
 
         "switcher.colors": "Theme Colors"
     }
@@ -389,14 +393,18 @@ contactForm.addEventListener("submit", async e => {
     button.textContent = t["form.sending"];
     status.className = "form-status";
     status.textContent = "";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
-        const data = Object.fromEntries(new FormData(contactForm));
-        data._replyto = data.email;
+        // FormData keeps this a "simple" request, so the browser needs no CORS preflight
+        const payload = new FormData(contactForm);
+        payload.append("_replyto", payload.get("email"));
         const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify(data)
+            headers: { "Accept": "application/json" },
+            body: payload,
+            signal: controller.signal
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
@@ -406,7 +414,17 @@ contactForm.addEventListener("submit", async e => {
     } catch (err) {
         console.error("Contact form:", err);
         status.classList.add("error");
-        status.textContent = t["form.error"] + " ";
+        const reason = err.name === "AbortError" ? "timeout" : err.message;
+        status.textContent = `${t["form.error"]} ${t["form.reason"]}: ${reason}. `;
+        // Second path: a regular form post, which does not depend on fetch
+        const alternative = document.createElement("a");
+        alternative.href = contactForm.action;
+        alternative.textContent = t["form.alternative"];
+        alternative.addEventListener("click", event => {
+            event.preventDefault();
+            contactForm.submit();
+        });
+        status.append(alternative, " · ");
         // Fallback: open the visitor's email app with the message already filled in
         const data = new FormData(contactForm);
         const body = `${data.get("message") || ""}\n\n${data.get("name") || ""} <${data.get("email") || ""}>`;
@@ -415,6 +433,7 @@ contactForm.addEventListener("submit", async e => {
         link.textContent = `${t["form.fallback"]} (${CONTACT_EMAIL})`;
         status.appendChild(link);
     } finally {
+        clearTimeout(timeout);
         button.disabled = false;
         button.textContent = t["form.send"];
     }
