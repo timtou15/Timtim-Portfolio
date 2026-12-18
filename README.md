@@ -10,7 +10,7 @@ Portfólio pessoal de **Luiz Carlos Gomes Cabral (Timtim)**, engenheiro da compu
 | Projeto | Status | Stack | Links |
 | --- | --- | --- | --- |
 | **CaseGuard**: console de operações de suporte e risco (fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, QA e trilha de auditoria) | 🚧 Em construção | JavaScript (ES Modules), Node.js test runner | [demo](https://timtou15.github.io/caseguard/) · [código](https://github.com/timtou15/caseguard) |
-| **Explorador Pokémon**: explore 10 mil+ Pokémon com busca, filtros e favoritos | ✅ Concluído | React, TypeScript, Tailwind CSS, Vite, PokéAPI | [código](https://github.com/timtou15/pokemon-explorer-project) |
+| **Explorador Pokémon**: explore 10 mil+ Pokémon com busca, filtros, evoluções, times, batalha e modo offline | ✅ Concluído | React, TypeScript, Tailwind CSS, Vite, PokéAPI | [demo](https://timtou15.github.io/pokemon-explorer-project/) · [código](https://github.com/timtou15/pokemon-explorer-project) |
 | **Este portfólio** | ✅ Concluído | HTML, CSS, JavaScript | [código](https://github.com/timtou15/Timtim-Portfolio) |
 
 ## Recursos / Features
