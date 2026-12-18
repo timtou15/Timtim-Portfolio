@@ -30,7 +30,7 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css">
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=20261218b">
+    <link rel="stylesheet" href="css/style.css?v=20261218c">
     <link rel="stylesheet" href="css/skins/color-1.css">
     <!-- ====== Style Switcher ======-->
     <link rel="stylesheet" href="css/skins/color-1.css" class="alternate-style" title="color-1" disabled>
@@ -445,37 +445,41 @@
                     <h3 class="contact-title padd-15" data-i18n="contact.sendEmail">ENVIE UMA MENSAGEM</h3>
                     <h4 class="contact-sub-title padd-15" data-i18n="contact.reply">Respondo o mais rápido possível</h4>
                     <div class="row">
-                        <form name="contact-form" method="POST" data-netlify="true" class="contact-form padd-15">
-                            <input type="hidden" name="form-name" value="contact-form">
+                        <form id="contact-form" action="https://formsubmit.co/luizgomescabral3@gmail.com" method="POST" class="contact-form padd-15">
+                            <input type="hidden" name="_subject" value="Nova mensagem pelo portfólio">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
                             <div class="row">
                                 <div class="form-item col-6 padd-15">
                                     <div class="form-group">
-                                        <input type="text" name="name" class="form-control" data-i18n-placeholder="form.name" placeholder="Nome" required>
+                                        <input type="text" name="name" class="form-control" data-i18n-placeholder="form.name" placeholder="Nome" required maxlength="100">
                                     </div>
                                 </div>
                                 <div class="form-item col-6 padd-15">
                                     <div class="form-group">
-                                        <input type="email" name="email" class="form-control" placeholder="E-mail" required>
+                                        <input type="email" name="email" class="form-control" placeholder="E-mail" required maxlength="150">
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-item col-12 padd-15">
                                     <div class="form-group">
-                                        <input type="text" name="subject" class="form-control" data-i18n-placeholder="form.subject" placeholder="Assunto" required>
+                                        <input type="text" name="subject" class="form-control" data-i18n-placeholder="form.subject" placeholder="Assunto" required maxlength="150">
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-item col-12 padd-15">
                                     <div class="form-group">
-                                        <textarea name="message" class="form-control" data-i18n-placeholder="form.message" placeholder="Mensagem" required></textarea>
+                                        <textarea name="message" class="form-control" data-i18n-placeholder="form.message" placeholder="Mensagem" required maxlength="5000"></textarea>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-item col-12 padd-15">
                                     <button type="submit" class="btn" data-i18n="form.send">Enviar mensagem</button>
+                                    <p class="form-status" role="status" aria-live="polite"></p>
                                 </div>
                             </div>
                         </form>
@@ -513,7 +517,7 @@
     </button>
 
     <!--JS Files-->
-    <script src="js/script.js?v=20261218"></script>
+    <script src="js/script.js?v=20261218c"></script>
     <script src="js/style-switcher.js"></script>
 </body>
 

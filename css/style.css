@@ -1292,3 +1292,10 @@ a.project-link:hover {
 }
 
 .home-img::before { right: -25px; }
+
+/* Contact form feedback */
+.contact-form .honeypot { display: none; }
+.contact-form .btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+.form-status { margin-top: 15px; font-weight: 600; }
+.form-status.ok { color: #15803d; }
+.form-status.error { color: #b91c1c; }

@@ -21,7 +21,7 @@ Portfólio pessoal de **Luiz Carlos Gomes Cabral (Timtim)**, engenheiro da compu
 - Seção de projetos em cards, com status (concluído / em construção), tecnologias, links e filtro
 - Experiência profissional e formação em linha do tempo
 - Metadados Open Graph para um preview bonito ao compartilhar o link no LinkedIn
-- Formulário de contato pronto para Netlify Forms
+- Formulário de contato que envia direto para o e-mail via [FormSubmit](https://formsubmit.co), sem sair da página
 
 ## Estrutura / Structure
 

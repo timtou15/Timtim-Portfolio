@@ -102,6 +102,9 @@ const translations = {
         "form.subject": "Assunto",
         "form.message": "Mensagem",
         "form.send": "Enviar mensagem",
+        "form.sending": "Enviando...",
+        "form.success": "Mensagem enviada! Obrigado, responderei em breve.",
+        "form.error": "Não foi possível enviar agora. Tente novamente ou escreva para luizgomescabral3@gmail.com.",
 
         "switcher.colors": "Cores do tema"
     },
@@ -205,6 +208,9 @@ const translations = {
         "form.subject": "Subject",
         "form.message": "Message",
         "form.send": "Send message",
+        "form.sending": "Sending...",
+        "form.success": "Message sent! Thanks, I'll get back to you soon.",
+        "form.error": "Couldn't send right now. Please try again or email luizgomescabral3@gmail.com.",
 
         "switcher.colors": "Theme Colors"
     }
@@ -364,6 +370,44 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
             item.classList.toggle("hidden", filter !== "all" && item.dataset.status !== filter);
         });
     });
+});
+
+/* ============================= Contact Form ============================= */
+// Sends through FormSubmit's AJAX endpoint so the visitor stays on the page.
+// Without JavaScript the form still posts to the regular FormSubmit URL.
+const contactForm = document.getElementById("contact-form");
+contactForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const t = translations[currentLanguage];
+    const button = contactForm.querySelector('button[type="submit"]');
+    const status = contactForm.querySelector(".form-status");
+
+    button.disabled = true;
+    button.textContent = t["form.sending"];
+    status.className = "form-status";
+    status.textContent = "";
+
+    try {
+        const data = Object.fromEntries(new FormData(contactForm));
+        data._replyto = data.email;
+        const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
+        contactForm.reset();
+        status.classList.add("ok");
+        status.textContent = t["form.success"];
+    } catch (err) {
+        console.error("Contact form:", err);
+        status.classList.add("error");
+        status.textContent = t["form.error"];
+    } finally {
+        button.disabled = false;
+        button.textContent = t["form.send"];
+    }
 });
 
 /* ============================= Init ============================= */
