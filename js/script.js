@@ -102,12 +102,11 @@ const translations = {
         "form.subject": "Assunto",
         "form.message": "Mensagem",
         "form.send": "Enviar mensagem",
-        "form.sending": "Enviando...",
-        "form.success": "Mensagem enviada! Obrigado, responderei em breve.",
+        "form.sending": "✓ Pronto! Sua mensagem está a caminho. Pode continuar navegando.",
+        "form.success": "✓ Mensagem entregue. Obrigado pelo contato! Respondo em breve.",
         "form.error": "Não foi possível enviar pelo site agora.",
         "form.fallback": "Enviar pelo meu e-mail",
         "form.reason": "Motivo",
-        "form.slow": "O serviço de envio está lento. Aguarde mais um pouco...",
         "form.timeout": "O serviço demorou demais para confirmar. Sua mensagem pode ter chegado; para garantir, use:",
         "form.alternative": "Enviar pela página do FormSubmit",
 
@@ -213,12 +212,11 @@ const translations = {
         "form.subject": "Subject",
         "form.message": "Message",
         "form.send": "Send message",
-        "form.sending": "Sending...",
-        "form.success": "Message sent! Thanks, I'll get back to you soon.",
+        "form.sending": "✓ Done! Your message is on its way. You can keep browsing.",
+        "form.success": "✓ Message delivered. Thanks for reaching out! I will reply soon.",
         "form.error": "Couldn't send through the site right now.",
         "form.fallback": "Send from my email app",
         "form.reason": "Reason",
-        "form.slow": "The sending service is slow. Please wait a little longer...",
         "form.timeout": "The service took too long to confirm. Your message may have arrived; to be sure, use:",
         "form.alternative": "Send through the FormSubmit page",
 
@@ -383,67 +381,97 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 });
 
 /* ============================= Contact Form ============================= */
-// Sends through FormSubmit's AJAX endpoint so the visitor stays on the page.
+// FormSubmit can take several seconds to answer, so the visitor never waits for it:
+// the form clears on click and the delivery goes on in the background.
+// The text only says "delivered" after the service confirms it, and comes back if it fails.
 // Without JavaScript the form still posts to the regular FormSubmit URL.
 const contactForm = document.getElementById("contact-form");
 const CONTACT_EMAIL = "luizgomescabral3@gmail.com";
+const CONTACT_FIELDS = ["name", "email", "subject", "message"];
+let lastDelivery = 0;
+
+// Opens the connection as soon as the visitor touches the form
+contactForm.addEventListener("focusin", () => {
+    const link = document.createElement("link");
+    link.rel = "preconnect";
+    link.href = "https://formsubmit.co";
+    link.crossOrigin = "anonymous";
+    document.head.appendChild(link);
+}, { once: true });
+
+function showDeliveryError(status, payload, err) {
+    const t = translations[currentLanguage];
+    status.className = "form-status error";
+    // A timeout does not mean the message was lost, so do not say it failed
+    status.textContent = err.name === "TimeoutError"
+        ? `${t["form.timeout"]} `
+        : `${t["form.error"]} ${t["form.reason"]}: ${err.message}. `;
+
+    // Second path: a regular form post, which does not depend on fetch
+    const alternative = document.createElement("a");
+    alternative.href = contactForm.action;
+    alternative.textContent = t["form.alternative"];
+    alternative.addEventListener("click", event => {
+        event.preventDefault();
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = contactForm.action;
+        payload.forEach((value, name) => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            input.value = value;
+            form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+    });
+
+    // Fallback: open the visitor's email app with the message already filled in
+    const body = `${payload.get("message")}\n\n${payload.get("name")} <${payload.get("email")}>`;
+    const link = document.createElement("a");
+    link.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.get("subject"))}&body=${encodeURIComponent(body)}`;
+    link.textContent = `${t["form.fallback"]} (${CONTACT_EMAIL})`;
+    status.append(alternative, " · ", link);
+}
+
 contactForm.addEventListener("submit", async e => {
     e.preventDefault();
-    const t = translations[currentLanguage];
-    const button = contactForm.querySelector('button[type="submit"]');
     const status = contactForm.querySelector(".form-status");
+    const delivery = ++lastDelivery;
+    const payload = new FormData(contactForm);
+    payload.append("_replyto", payload.get("email"));
 
-    button.disabled = true;
-    button.textContent = t["form.sending"];
-    status.className = "form-status";
-    status.textContent = "";
+    contactForm.reset();
+    status.className = "form-status sending";
+    status.textContent = translations[currentLanguage]["form.sending"];
+
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-    const slowNotice = setTimeout(() => { status.textContent = t["form.slow"]; }, 8000);
-
+    const timeout = setTimeout(() => controller.abort(new DOMException("timeout", "TimeoutError")), 60000);
     try {
-        // FormData keeps this a "simple" request, so the browser needs no CORS preflight
-        const payload = new FormData(contactForm);
-        payload.append("_replyto", payload.get("email"));
+        // FormData keeps this a "simple" request, so the browser needs no CORS preflight.
+        // keepalive lets it finish even if the visitor closes the page.
         const response = await fetch(contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
             method: "POST",
             headers: { "Accept": "application/json" },
             body: payload,
+            keepalive: true,
             signal: controller.signal
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok || String(result.success) !== "true") throw new Error(result.message || response.status);
-        contactForm.reset();
-        status.classList.add("ok");
-        status.textContent = t["form.success"];
+        if (delivery === lastDelivery) {
+            status.className = "form-status ok";
+            status.textContent = translations[currentLanguage]["form.success"];
+        }
     } catch (err) {
         console.error("Contact form:", err);
-        status.classList.add("error");
-        // A timeout does not mean the message was lost, so do not say it failed
-        status.textContent = err.name === "AbortError"
-            ? `${t["form.timeout"]} `
-            : `${t["form.error"]} ${t["form.reason"]}: ${err.message}. `;
-        // Second path: a regular form post, which does not depend on fetch
-        const alternative = document.createElement("a");
-        alternative.href = contactForm.action;
-        alternative.textContent = t["form.alternative"];
-        alternative.addEventListener("click", event => {
-            event.preventDefault();
-            contactForm.submit();
-        });
-        status.append(alternative, " · ");
-        // Fallback: open the visitor's email app with the message already filled in
-        const data = new FormData(contactForm);
-        const body = `${data.get("message") || ""}\n\n${data.get("name") || ""} <${data.get("email") || ""}>`;
-        const link = document.createElement("a");
-        link.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(data.get("subject") || "Contato pelo portfólio")}&body=${encodeURIComponent(body)}`;
-        link.textContent = `${t["form.fallback"]} (${CONTACT_EMAIL})`;
-        status.appendChild(link);
+        // Give the text back, unless the visitor has already started another message
+        const fields = CONTACT_FIELDS.map(name => contactForm.elements[name]);
+        if (fields.every(field => !field.value)) fields.forEach(field => { field.value = payload.get(field.name); });
+        showDeliveryError(status, payload, err);
     } finally {
         clearTimeout(timeout);
-        clearTimeout(slowNotice);
-        button.disabled = false;
-        button.textContent = t["form.send"];
     }
 });
 
