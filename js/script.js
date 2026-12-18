@@ -1,327 +1,314 @@
-/* ============================= Typing Animation ============================= */
-let typingStrings = {
-    en: ["Web Designer", "Web Developer", "Chess Player"],
-    pt: ["Designer Web", "Desenvolvedor Web", "Jogador de Xadrez"]
+/* ============================= Translations ============================= */
+// Every element with data-i18n="key" gets its text from here, and every
+// element with data-i18n-placeholder="key" gets its placeholder.
+const translations = {
+    pt: {
+        "nav.home": "Início",
+        "nav.about": "Sobre",
+        "nav.services": "Serviços",
+        "nav.portfolio": "Projetos",
+        "nav.contact": "Contato",
+
+        "home.hello": "Olá, meu nome é",
+        "home.profession": "Eu sou",
+        "home.bio": "Engenheiro da computação e desenvolvedor web. Crio aplicações com React, TypeScript e JavaScript e levo para o código a experiência de anos em atendimento ao cliente, suporte técnico e análise de casos com base em risco. Nas horas vagas, jogo xadrez",
+        "home.seeProjects": "Ver projetos",
+        "home.hireMe": "Fale comigo",
+
+        "about.title": "Sobre mim",
+        "about.heading": "Sou Luiz, também conhecido como Timtim:",
+        "about.role": "engenheiro da computação e desenvolvedor web",
+        "about.text": "Comecei no desenvolvimento web no SENAI e me formei em Engenharia da Computação pela ENIAC. No caminho, trabalhei com atendimento ao cliente, suporte técnico, consultoria de TI e, mais recentemente, como moderador de conteúdo bilíngue (Trust & Safety) para as plataformas da Meta, analisando mais de 400 casos por dia. Hoje junto as duas coisas: construo ferramentas web que resolvem problemas reais de quem atende e analisa casos.",
+        "about.birthday": "Aniversário",
+        "about.birthdayValue": "18 fev 2004",
+        "about.age": "Idade",
+        "about.degree": "Formação",
+        "about.degreeValue": "Eng. da Computação (2025)",
+        "about.city": "Cidade",
+        "about.languages": "Idiomas",
+        "about.languagesValue": "Português, Inglês (C1)",
+        "about.downloadCV": "Baixar currículo",
+        "about.experience": "Experiência",
+        "about.education": "Formação",
+
+        "skills.front": "Front-end",
+        "skills.back": "Back-end e dados",
+        "skills.tools": "Ferramentas",
+        "skills.ops": "Operações",
+        "skills.opsSupport": "Suporte ao cliente",
+        "skills.opsQa": "Qualidade e calibração",
+        "skills.opsKyc": "Noções de KYC/AML",
+        "skills.opsDocs": "Documentação técnica",
+
+        "exp.tp.title": "Moderador de conteúdo bilíngue (Trust & Safety) · Teleperformance",
+        "exp.tp.text": "Análise de mais de 400 casos por dia para Instagram, Facebook e Threads, com metas de precisão, qualidade e produtividade, decisões documentadas para auditoria e escalonamento de casos graves.",
+        "exp.it.title": "Consultor de TI (freelance)",
+        "exp.it.text": "Sites responsivos com HTML, CSS, JavaScript e WordPress, do levantamento de requisitos à publicação, além de suporte técnico e manuais para pequenas empresas.",
+        "exp.samsung.title": "Suporte técnico · B2X Care Solutions (Samsung)",
+        "exp.samsung.text": "Suporte a clientes Samsung em configuração e software de dispositivos, com foco em resolução no primeiro contato.",
+
+        "edu.eniac.title": "Bacharelado em Engenharia da Computação · ENIAC",
+        "edu.eniac.text": "Programação em C e C#, bancos de dados relacionais e NoSQL, AJAX, JSON e fundamentos de hardware, redes e sistemas.",
+        "edu.senai.title": "Técnico em Informática para Internet · SENAI",
+        "edu.senai.text": "Minha porta de entrada no desenvolvimento web: lógica de programação, HTML, CSS, JavaScript e PHP.",
+        "edu.efset.title": "EF SET English Certificate · C1 (avançado)",
+        "edu.efset.link": "Ver certificado",
+
+        "services.title": "Serviços",
+        "services.webapp": "Aplicações web interativas",
+        "services.webappDesc": "Aplicações com React, TypeScript ou JavaScript puro, consumindo APIs, com busca, filtros, favoritos e estado persistente.",
+        "services.responsive": "Sites responsivos",
+        "services.responsiveDesc": "Sites que funcionam bem em qualquer tela, do celular ao monitor ultrawide, com foco em desempenho e acessibilidade.",
+        "services.tools": "Ferramentas internas e painéis",
+        "services.toolsDesc": "Painéis e ferramentas para equipes de operação: filas, SLAs, indicadores de qualidade e trilhas de auditoria.",
+        "services.custom": "Desenvolvimento sob medida",
+        "services.customDesc": "Soluções web pensadas para a sua necessidade, do levantamento de requisitos à publicação e aos ajustes depois do lançamento.",
+        "services.visual": "Identidade visual e interface",
+        "services.visualDesc": "Design de interface e paleta de cores consistentes para fortalecer a presença visual da sua marca.",
+        "services.support": "Suporte técnico e documentação",
+        "services.supportDesc": "Diagnóstico de problemas, manuais de usuário e bases de conhecimento que reduzem chamados repetidos.",
+
+        "portfolio.title": "Projetos",
+        "portfolio.heading": "Meus projetos",
+        "portfolio.filterAll": "Todos",
+        "portfolio.filterDone": "Concluídos",
+        "portfolio.filterWip": "Em construção",
+        "portfolio.done": "Concluído",
+        "portfolio.wip": "Em construção",
+        "portfolio.code": "Código",
+        "portfolio.codeSoon": "Código em breve",
+        "portfolio.more": "Ver tudo no GitHub",
+
+        "projects.caseguard.desc": "Console de operações de suporte e risco: fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, calibração de qualidade e trilha de auditoria. Dados 100% sintéticos.",
+        "projects.caseguard.tagI18n": "PT/EN",
+        "projects.caseguard.tagA11y": "Acessibilidade",
+        "projects.pokemon.name": "Explorador Pokémon",
+        "projects.pokemon.desc": "Aplicação web que consome a PokéAPI para explorar mais de 10 mil Pokémon, com busca em tempo real, filtros por tipo, geração e estatísticas, favoritos persistentes e descrições traduzidas para o português.",
+        "projects.portfolio.name": "Este portfólio",
+        "projects.portfolio.desc": "Site pessoal com navegação animada entre seções, tema claro e escuro, cinco cores de destaque e conteúdo em português e inglês, tudo sem frameworks.",
+        "projects.petshop.desc": "Site institucional para pet shop, com agendamento, apresentação de serviços e localização.",
+        "projects.store.name": "Loja de hardware",
+        "projects.store.desc": "Página de e-commerce para placas de vídeo, com vitrine de produtos, carrinho e destaque de promoções.",
+
+        "contact.title": "Contato",
+        "contact.questions": "VAMOS CONVERSAR?",
+        "contact.sub": "Disponível para começar imediatamente, presencial, híbrido ou remoto",
+        "contact.phone": "Telefone",
+        "contact.viewProfile": "Ver perfil",
+        "contact.sendEmail": "ENVIE UMA MENSAGEM",
+        "contact.reply": "Respondo o mais rápido possível",
+
+        "form.name": "Nome",
+        "form.subject": "Assunto",
+        "form.message": "Mensagem",
+        "form.send": "Enviar mensagem",
+
+        "switcher.colors": "Cores do tema"
+    },
+    en: {
+        "nav.home": "Home",
+        "nav.about": "About",
+        "nav.services": "Services",
+        "nav.portfolio": "Projects",
+        "nav.contact": "Contact",
+
+        "home.hello": "Hello, my name is",
+        "home.profession": "I'm a",
+        "home.bio": "Computer engineer and web developer. I build applications with React, TypeScript and JavaScript, and I bring years of customer support, technical support and risk-based case review into the code I write. In my free time, I play chess",
+        "home.seeProjects": "See projects",
+        "home.hireMe": "Get in touch",
+
+        "about.title": "About Me",
+        "about.heading": "I'm Luiz, also known as Timtim:",
+        "about.role": "computer engineer and web developer",
+        "about.text": "I started web development at SENAI and graduated in Computer Engineering from ENIAC. Along the way I worked in customer service, technical support, IT consulting and, most recently, as a bilingual content moderator (Trust & Safety) for Meta's platforms, reviewing 400+ cases a day. Now I bring both together: I build web tools that solve real problems for the people who handle and review cases.",
+        "about.birthday": "Birthday",
+        "about.birthdayValue": "18 Feb 2004",
+        "about.age": "Age",
+        "about.degree": "Degree",
+        "about.degreeValue": "Computer Engineering (2025)",
+        "about.city": "City",
+        "about.languages": "Languages",
+        "about.languagesValue": "Portuguese, English (C1)",
+        "about.downloadCV": "Download CV",
+        "about.experience": "Experience",
+        "about.education": "Education",
+
+        "skills.front": "Front-end",
+        "skills.back": "Back-end & data",
+        "skills.tools": "Tools",
+        "skills.ops": "Operations",
+        "skills.opsSupport": "Customer support",
+        "skills.opsQa": "Quality & calibration",
+        "skills.opsKyc": "KYC/AML fundamentals",
+        "skills.opsDocs": "Technical writing",
+
+        "exp.tp.title": "Bilingual Content Moderator (Trust & Safety) · Teleperformance",
+        "exp.tp.text": "Reviewed 400+ cases a day for Instagram, Facebook and Threads against accuracy, quality and productivity targets, with audit-ready decisions and escalation of high-severity cases.",
+        "exp.it.title": "IT Consultant (freelance)",
+        "exp.it.text": "Responsive websites with HTML, CSS, JavaScript and WordPress, from requirements to launch, plus technical support and user guides for small businesses.",
+        "exp.samsung.title": "Technical Support · B2X Care Solutions (Samsung)",
+        "exp.samsung.text": "Supported Samsung customers with device setup and software, focused on first-contact resolution.",
+
+        "edu.eniac.title": "Bachelor's in Computer Engineering · ENIAC",
+        "edu.eniac.text": "C and C# programming, relational and NoSQL databases, AJAX, JSON and the fundamentals of hardware, networks and systems.",
+        "edu.senai.title": "Web Development Technician · SENAI",
+        "edu.senai.text": "My way into web development: programming logic, HTML, CSS, JavaScript and PHP.",
+        "edu.efset.title": "EF SET English Certificate · C1 (advanced)",
+        "edu.efset.link": "View certificate",
+
+        "services.title": "Services",
+        "services.webapp": "Interactive web applications",
+        "services.webappDesc": "Apps built with React, TypeScript or plain JavaScript that consume APIs, with search, filters, favorites and persistent state.",
+        "services.responsive": "Responsive websites",
+        "services.responsiveDesc": "Websites that work well on any screen, from phones to ultrawide monitors, with a focus on performance and accessibility.",
+        "services.tools": "Internal tools & dashboards",
+        "services.toolsDesc": "Dashboards and tools for operations teams: queues, SLAs, quality metrics and audit trails.",
+        "services.custom": "Custom development",
+        "services.customDesc": "Web solutions built around your needs, from gathering requirements to launch and post-launch tweaks.",
+        "services.visual": "Visual identity & UI",
+        "services.visualDesc": "Interface design and a consistent color palette that strengthen your brand's visual presence.",
+        "services.support": "Tech support & documentation",
+        "services.supportDesc": "Troubleshooting, user guides and knowledge bases that cut down repeat tickets.",
+
+        "portfolio.title": "Projects",
+        "portfolio.heading": "My projects",
+        "portfolio.filterAll": "All",
+        "portfolio.filterDone": "Completed",
+        "portfolio.filterWip": "In progress",
+        "portfolio.done": "Completed",
+        "portfolio.wip": "In progress",
+        "portfolio.code": "Code",
+        "portfolio.codeSoon": "Code coming soon",
+        "portfolio.more": "See everything on GitHub",
+
+        "projects.caseguard.desc": "Support and risk operations console: case queue with SLA tracking, explainable AML/KYC risk engine, sanctions screening, QA calibration and audit trail. 100% synthetic data.",
+        "projects.caseguard.tagI18n": "PT/EN",
+        "projects.caseguard.tagA11y": "Accessibility",
+        "projects.pokemon.name": "Pokémon Explorer",
+        "projects.pokemon.desc": "Web app built on the PokéAPI to explore 10,000+ Pokémon, with real-time search, filters by type, generation and stats, persistent favorites and Portuguese descriptions.",
+        "projects.portfolio.name": "This portfolio",
+        "projects.portfolio.desc": "Personal website with animated section navigation, light and dark themes, five accent colors and content in Portuguese and English, all without frameworks.",
+        "projects.petshop.desc": "Pet shop website with appointment booking, services overview and location.",
+        "projects.store.name": "Hardware store",
+        "projects.store.desc": "E-commerce page for graphics cards, with a product showcase, cart and featured deals.",
+
+        "contact.title": "Contact Me",
+        "contact.questions": "LET'S TALK?",
+        "contact.sub": "Available to start right away, on-site, hybrid or remote",
+        "contact.phone": "Phone",
+        "contact.viewProfile": "View profile",
+        "contact.sendEmail": "SEND ME A MESSAGE",
+        "contact.reply": "I'll reply as soon as possible",
+
+        "form.name": "Name",
+        "form.subject": "Subject",
+        "form.message": "Message",
+        "form.send": "Send message",
+
+        "switcher.colors": "Theme Colors"
+    }
 };
 
-let currentLanguage = "en"; // Default language
+const typingStrings = {
+    pt: ["Desenvolvedor Web", "Engenheiro da Computação", "Analista de Suporte", "Jogador de Xadrez"],
+    en: ["Web Developer", "Computer Engineer", "Support Analyst", "Chess Player"]
+};
+
+const cvFiles = {
+    pt: "Curriculo_Luiz_Cabral_PT.pdf",
+    en: "CV_Luiz_Cabral_EN.pdf"
+};
+
+/* ============================= Language ============================= */
+function detectLanguage() {
+    const saved = localStorage.getItem("lang");
+    if (saved === "pt" || saved === "en") return saved;
+    return (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+}
+
+let currentLanguage = detectLanguage();
+let typed = null;
 
 function startTypingAnimation() {
-    new Typed(".typing", {
+    if (typeof Typed === "undefined") return; // CDN unavailable: keep the static text
+    if (typed) typed.destroy();
+    typed = new Typed(".typing", {
         strings: typingStrings[currentLanguage],
         typeSpeed: 80,
         backSpeed: 60,
+        backDelay: 1400,
         loop: true
     });
 }
 
-startTypingAnimation(); // Initialize typing animation
-
-const translations = {
-    en: {
-        // Navigation
-        home: "Home",
-        about: "About",
-        services: "Services",
-        portfolio: "Portfolio",
-        contact: "Contact",
-        viewMore: "View More",
-        
-        // Home section
-        hello: "Hello, my name is",
-        profession: "I'm a",
-        hireMe: "Hire Me",
-        bio: "I've got two years of experience as a web designer and I'm studying computer engineering. I'm really into web development, graphic design, and I enjoy playing chess in my free time",
-        
-        // About section
-        aboutMe: "About Me",
-        aboutTitle: "I'm Luiz, also known as Timtim, and I'm a",
-        webDeveloper: "Web Developer",
-        aboutText: "From a lifelong fascination with computers to a current passion for programming, my journey has been a quest for purpose. Programming, once a puzzle that left me feeling lost, became my compass as I delved into the world of web development",
-        birthday: "Birthday",
-        age: "Age",
-        email: "Email",
-        degree: "Degree",
-        city: "City",
-        freelance: "Freelance",
-        downloadCV: "Download CV",
-        education: "Education",
-        
-        // Education section
-        educationTitle: "Education",
-        course1: {
-            period: "2021 - 2022",
-            title: "Full Stack Web Development - SENAI",
-            description: "I gained technical knowledge in web development, which served as my stepping stone into this world. I acquired solid understanding of programming logic, HTML, CSS, JS, and PHP."
-        },
-        course2: {
-            period: "2022 - Currently",
-            title: "Computer Engineering - ENIAC",
-            description: "Up to this point, while pursuing my bachelor's degree, I've been exposed to various technologies such as C, C#, Bootstrap, MySQL, NoSQL, AJAX, and JSON. I still have much to learn and a long way to go before completing my degree, but I'm excited about this journey."
-        },
-        
-        // Services section
-        servicesTitle: "Services",
-        mobileFriendly: "Mobile-Friendly",
-        mobileFriendlyDesc: "I'll make your website accessible anywhere. I develop responsive designs to ensure your platform is visually appealing and fully functional on mobile devices, providing a consistent experience across all screens.",
-        webAppDev: "Interactive Web Applications Development",
-        webAppDevDesc: "I offer specialized services in the development of interactive and engaging web applications. Using cutting-edge technologies and innovative programming practices, I ensure that your applications not only meet your unique needs but also provide a dynamic experience for users. From user-friendly interfaces to interactive features.",
-        visualIdentity: "Visual Identity Design",
-        visualIdentityDesc: "Visual design is essential for conveying your brand identity. I offer graphic and interface design services, ensuring an attractive and consistent color palette to strengthen the visual presence of your brand.",
-        customWebDev: "Customized Web Development",
-        customWebDevDesc: "I develop customized and efficient web solutions. With experience in various programming languages, my focus is on creating websites and applications that meet your specific needs, ensuring exceptional functionality and performance.",
-        seoEnhancement: "SEO Enhancement",
-        seoEnhancementDesc: "I offer specialized services in search engine optimization (SEO). Using advanced SEO practices, I help improve your website's online visibility, increasing organic traffic and attracting more users.",
-        digitalMarketing: "Digital Marketing Amplification",
-        digitalMarketingDesc: "Amplify your brand presence with personalized digital marketing strategies. From impactful advertising campaigns to engaging social media strategies, I help increase awareness and promote your brand effectively.",
-        
-        // Portfolio section
-        portfolioTitle: "Portfolio",
-        lastProjects: "My Last Projects:",
-        
-        // Contact section
-        contactTitle: "Contact Me",
-        questions: "DO YOU HAVE ANY QUESTIONS?",
-        atYourService: "I'm at your services",
-        callUs: "Call Us On",
-        office: "Office",
-        sendEmail: "SEND ME AN EMAIL",
-        replyPrompt: "I'll reply as soon as possible",
-        name: "Name",
-        subject: "Subject",
-        message: "Message",
-        sendMessage: "Send Message",
-        available: "Available"
-    },
-    pt: {
-        // Navigation
-        home: "Início",
-        about: "Sobre",
-        services: "Serviços",
-        portfolio: "Portfólio",
-        contact: "Contato",
-        viewMore: "Ver Mais",
-        
-        // Home section
-        hello: "Olá, meu nome é",
-        profession: "Eu sou um",
-        hireMe: "Me Contrate",
-        bio: "Tenho dois anos de experiência como designer web e estou estudando engenharia da computação. Sou apaixonado por desenvolvimento web, design gráfico e gosto de jogar xadrez no meu tempo livre",
-        
-        // About section
-        aboutMe: "Sobre Mim",
-        aboutTitle: "Sou Luiz, também conhecido como Timtim, e sou um",
-        webDeveloper: "Desenvolvedor Web",
-        aboutText: "Desde uma fascinação pela computação até uma paixão pela programação, minha jornada tem sido uma busca por propósito. Programação, que antes parecia um quebra-cabeça confuso, tornou-se minha bússola ao mergulhar no mundo do desenvolvimento web",
-        birthday: "Aniversário",
-        age: "Idade",
-        email: "E-mail",
-        degree: "Formação",
-        city: "Cidade",
-        freelance: "Freelance",
-        downloadCV: "Baixar CV",
-        education: "Educação",
-        
-        // Education section
-        educationTitle: "Educação",
-        course1: {
-            period: "2021 - 2022",
-            title: "Desenvolvimento Web Full Stack - SENAI",
-            description: "Adquiri conhecimento técnico em desenvolvimento web, que serviu como meu ponto de partida neste mundo. Obtive uma sólida compreensão de lógica de programação, HTML, CSS, JS e PHP."
-        },
-        course2: {
-            period: "2022 - Atualmente",
-            title: "Engenharia da Computação - ENIAC",
-            description: "Até este momento, durante minha graduação, fui exposto a várias tecnologias como C, C#, Bootstrap, MySQL, NoSQL, AJAX e JSON. Ainda tenho muito a aprender e um longo caminho pela frente antes de completar meu curso, mas estou empolgado com esta jornada."
-        },
-        
-        // Services section
-        servicesTitle: "Serviços",
-        mobileFriendly: "Responsivo para Mobile",
-        mobileFriendlyDesc: "Torno seu site acessível em qualquer lugar. Desenvolvo designs responsivos para garantir que sua plataforma seja visualmente atraente e totalmente funcional em dispositivos móveis, proporcionando uma experiência consistente em todas as telas.",
-        webAppDev: "Desenvolvimento de Aplicações Web Interativas",
-        webAppDevDesc: "Ofereço serviços especializados no desenvolvimento de aplicações web interativas e envolventes. Usando tecnologias de ponta e práticas inovadoras de programação, garanto que suas aplicações não apenas atendam às suas necessidades específicas, mas também proporcionem uma experiência dinâmica aos usuários. De interfaces amigáveis a recursos interativos.",
-        visualIdentity: "Design de Identidade Visual",
-        visualIdentityDesc: "O design visual é essencial para transmitir a identidade da sua marca. Ofereço serviços de design gráfico e de interface, garantindo uma paleta de cores atraente e consistente para fortalecer a presença visual da sua marca.",
-        customWebDev: "Desenvolvimento Web Personalizado",
-        customWebDevDesc: "Desenvolvo soluções web personalizadas e eficientes. Com experiência em várias linguagens de programação, meu foco é criar sites e aplicações que atendam às suas necessidades específicas, garantindo funcionalidade e desempenho excepcionais.",
-        seoEnhancement: "Otimização de SEO",
-        seoEnhancementDesc: "Ofereço serviços especializados em otimização para mecanismos de busca (SEO). Usando práticas avançadas de SEO, ajudo a melhorar a visibilidade online do seu site, aumentando o tráfego orgânico e atraindo mais usuários.",
-        digitalMarketing: "Amplificação de Marketing Digital",
-        digitalMarketingDesc: "Amplifique a presença da sua marca com estratégias personalizadas de marketing digital. De campanhas publicitárias impactantes a estratégias envolventes de mídia social, ajudo a aumentar a conscientização e promover sua marca de forma eficaz.",
-        
-        // Portfolio section
-        portfolioTitle: "Portfólio",
-        lastProjects: "Meus Últimos Projetos:",
-        
-        // Contact section
-        contactTitle: "Entre em Contato",
-        questions: "VOCÊ TEM ALGUMA PERGUNTA?",
-        atYourService: "Estou à sua disposição",
-        callUs: "Ligue para",
-        office: "Escritório",
-        sendEmail: "ENVIE-ME UM EMAIL",
-        replyPrompt: "Responderei o mais breve possível",
-        name: "Nome",
-        subject: "Assunto",
-        message: "Mensagem",
-        sendMessage: "Enviar Mensagem",
-        available: "Disponível"
-    }
-};
-
-function updateContent() {
+function applyLanguage() {
     const t = translations[currentLanguage];
-    
-    // Update navigation
-    document.querySelectorAll(".nav li a").forEach((link, index) => {
-        const keys = ["home", "about", "services", "portfolio", "contact"];
-        const iconHTML = link.querySelector("i").outerHTML;
-        link.innerHTML = `${iconHTML} ${t[keys[index]]}`;
-        
-        // Re-add click event listener
-        link.addEventListener("click", function(e) {
-            e.preventDefault();
-            updateNav(this);
-            changeSection(this);
-            closeMenu();
-        });
+    document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : "en";
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const value = t[el.dataset.i18n];
+        if (value !== undefined) el.textContent = value;
     });
-    
-    // Update home section
-    document.querySelector(".hello").innerHTML = `${t.hello} <span class="name">Luiz Carlos</span>`;
-    document.querySelector(".my-profession").innerHTML = `${t.profession} <span class="typing"></span>`;
-    
-    // Fix for chess button - Save the chess link before updating text content
-    const bioElement = document.querySelector(".home-info p");
-    const chessLink = bioElement.querySelector("a");
-    bioElement.textContent = t.bio;
-    
-    // Re-append the chess link after updating text
-    if (chessLink) {
-        bioElement.appendChild(document.createTextNode(" "));
-        bioElement.appendChild(chessLink);
-    }
-    
-    // Update hire me buttons and re-add click events
-    document.querySelectorAll(".btn.hire-me").forEach(btn => {
-        btn.textContent = t.hireMe;
-        btn.addEventListener("click", function(e) {
-            e.preventDefault();
-            const contactSection = document.querySelector("#contact");
-            if (contactSection) {
-                changeSection({ getAttribute: () => "#contact" });
-                updateNav(document.querySelector('a[href="#contact"]'));
-                closeMenu();
-            }
-        });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const value = t[el.dataset.i18nPlaceholder];
+        if (value !== undefined) el.placeholder = value;
     });
-    
-    // Update about section
-    document.querySelector(".section-title h2").textContent = t.aboutMe;
-    document.querySelector(".about-text h3").innerHTML = `${t.aboutTitle} <span>${t.webDeveloper}</span>`;
-    document.querySelector(".about-text p").textContent = t.aboutText;
-    
-    // Update personal info
-    const infoItems = document.querySelectorAll(".info-item p");
-    infoItems[0].innerHTML = `${t.birthday}: <span>18 Feb 2004</span>`;
-    infoItems[1].innerHTML = `${t.age}: <span>20</span>`;
-    infoItems[2].innerHTML = `${t.email}: <span>game3918@hotmail.com</span>`;
-    infoItems[3].innerHTML = `${t.degree}: <span>Computer Engineer</span>`;
-    infoItems[4].innerHTML = `${t.city}: <span>São Paulo</span>`;
-    infoItems[5].innerHTML = `${t.freelance}: <span>${t.available}</span>`;
-    
-    document.getElementById("download-cv").textContent = t.downloadCV;
-    
-    // Update education section
-    document.querySelector(".education .title").textContent = t.educationTitle;
-    const timelineItems = document.querySelectorAll(".timeline-item");
-    timelineItems[0].querySelector(".timeline-date").innerHTML = `<i class="fa fa-calendar"></i> ${t.course1.period}`;
-    timelineItems[0].querySelector(".timeline-title").textContent = t.course1.title;
-    timelineItems[0].querySelector(".timeline-text").textContent = t.course1.description;
-    
-    timelineItems[1].querySelector(".timeline-date").innerHTML = `<i class="fa fa-calendar"></i> ${t.course2.period}`;
-    timelineItems[1].querySelector(".timeline-title").textContent = t.course2.title;
-    timelineItems[1].querySelector(".timeline-text").textContent = t.course2.description;
-    
-    // Update services section
-    document.querySelector("#services .section-title h2").textContent = t.servicesTitle;
-    const serviceItems = document.querySelectorAll(".service-item-inner");
-    const services = [
-        { title: "mobileFriendly", desc: "mobileFriendlyDesc" },
-        { title: "webAppDev", desc: "webAppDevDesc" },
-        { title: "visualIdentity", desc: "visualIdentityDesc" },
-        { title: "customWebDev", desc: "customWebDevDesc" },
-        { title: "seoEnhancement", desc: "seoEnhancementDesc" },
-        { title: "digitalMarketing", desc: "digitalMarketingDesc" }
-    ];
-    
-    serviceItems.forEach((item, index) => {
-        if (services[index]) {
-            item.querySelector("h4").textContent = t[services[index].title];
-            item.querySelector("p").textContent = t[services[index].desc];
-        }
-    });
-    
-    // Update portfolio section
-    document.querySelector("#portfolio .section-title h2").textContent = t.portfolioTitle;
-    document.querySelector(".portfolio-heading h2").textContent = t.lastProjects;
-    
-    // Update contact section
-    document.querySelector("#contact .section-title h2").textContent = t.contactTitle;
-    document.querySelector(".contact-title").textContent = t.questions;
-    document.querySelector(".contact-sub-title").textContent = t.atYourService;
-    
-    const contactInfoItems = document.querySelectorAll(".contact-info-item h4");
-    contactInfoItems[0].textContent = t.callUs;
-    contactInfoItems[1].textContent = t.office;
-    contactInfoItems[2].textContent = t.email;
-    
-    // Update LinkedIn button text
-    document.querySelector(".linkedin-button").textContent = t.viewMore;
-    
-    document.querySelector("h3.contact-title.padd-15:last-of-type").textContent = t.sendEmail;
-    document.querySelector("h4.contact-sub-title:last-of-type").textContent = t.replyPrompt;
-    
-    // Update form placeholders
-    document.querySelector('input[name="name"]').placeholder = t.name;
-    document.querySelector('input[name="email"]').placeholder = t.email;
-    document.querySelector('input[name="subject"]').placeholder = t.subject;
-    document.querySelector('textarea[name="message"]').placeholder = t.message;
-    document.querySelector('button[type="submit"]').textContent = t.sendMessage;
-    
-    // Restart typing animation with new language
-    document.querySelector(".typing").innerHTML = "";
+
+    document.getElementById("download-cv").href = cvFiles[currentLanguage];
+
+    // The flag shows the language you switch TO
+    const icon = document.getElementById("language-icon");
+    icon.className = currentLanguage === "pt" ? "flag-icon flag-icon-us" : "flag-icon flag-icon-br";
+    document.querySelector(".language-switcher").setAttribute(
+        "aria-label", currentLanguage === "pt" ? "Switch to English" : "Mudar para português"
+    );
+
     startTypingAnimation();
 }
 
-/* ============================= Navigation Menu ============================= */
-const nav = document.querySelector(".nav"),
-    navList = nav.querySelectorAll("li"),
+document.querySelector(".language-switcher").addEventListener("click", () => {
+    currentLanguage = currentLanguage === "pt" ? "en" : "pt";
+    localStorage.setItem("lang", currentLanguage);
+    applyLanguage();
+});
+
+/* ============================= Age ============================= */
+(function updateAge() {
+    const birth = new Date(2004, 1, 18);
+    const now = new Date();
+    let age = now.getFullYear() - birth.getFullYear();
+    if (now.getMonth() < birth.getMonth() ||
+        (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) {
+        age--;
+    }
+    document.getElementById("age").textContent = age;
+})();
+
+/* ============================= Navigation ============================= */
+const navLinks = document.querySelectorAll(".nav li a"),
     allSection = document.querySelectorAll(".section");
 
 let activeSectionIndex = 0;
+let isAnimating = false;
 
-function updateNav(element) {
-    navList.forEach(navItem => {
-        navItem.querySelector("a").classList.remove("active");
-        if (element.getAttribute("href") === navItem.querySelector("a").getAttribute("href")) {
-            navItem.querySelector("a").classList.add("active");
-        }
+function updateNav(target) {
+    navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + target);
     });
 }
 
-function changeSection(element) {
-    const target = element.getAttribute("href").split("#")[1];
+function changeSection(target) {
     const newSectionIndex = Array.from(allSection).findIndex(section => section.id === target);
-
-    if (newSectionIndex === activeSectionIndex) return;
+    if (newSectionIndex === -1 || newSectionIndex === activeSectionIndex || isAnimating) return;
+    isAnimating = true;
 
     const currentSection = allSection[activeSectionIndex];
     const nextSection = allSection[newSectionIndex];
 
     currentSection.style.zIndex = "1";
     nextSection.style.zIndex = "2";
+    nextSection.scrollTop = 0;
 
     if (newSectionIndex > activeSectionIndex) {
         currentSection.classList.add("slide-out-left");
@@ -337,66 +324,59 @@ function changeSection(element) {
         nextSection.classList.add("active");
         currentSection.style.zIndex = "0";
         activeSectionIndex = newSectionIndex;
+        isAnimating = false;
     }, 500);
 }
 
-function closeMenu() {
-    const navToggler = document.querySelector(".nav-toggler");
-    const timtim = document.querySelector(".timtim");
-
-    if (timtim.classList.contains("open")) {
-        timtim.classList.remove("open");
-        navToggler.classList.remove("open");
-    }
+function goTo(target) {
+    updateNav(target);
+    changeSection(target);
+    closeMenu();
+    history.replaceState(null, "", "#" + target);
 }
 
-// Add initial event listeners to navigation links
-navList.forEach((navItem) => {
-    navItem.querySelector("a").addEventListener("click", function(e) {
-        e.preventDefault();
-        updateNav(this);
-        changeSection(this);
-        closeMenu();
-    });
-});
+function closeMenu() {
+    document.querySelector(".timtim").classList.remove("open");
+    document.querySelector(".nav-toggler").classList.remove("open");
+}
 
-// Add initial event listeners to hire me buttons
-document.querySelectorAll(".btn.hire-me").forEach(btn => {
-    btn.addEventListener("click", function(e) {
+// Sidebar links, the logo and any in-page button with class "go-section"
+document.querySelectorAll('.nav li a, .logo a, a.go-section').forEach(link => {
+    link.addEventListener("click", e => {
         e.preventDefault();
-        const contactSection = document.querySelector("#contact");
-        if (contactSection) {
-            changeSection({ getAttribute: () => "#contact" });
-            updateNav(document.querySelector('a[href="#contact"]'));
-            closeMenu();
-        }
+        goTo(link.getAttribute("href").slice(1));
     });
 });
 
 /* ============================= Mobile Menu Toggle ============================= */
-const navToggler = document.querySelector(".nav-toggler");
-navToggler.addEventListener("click", () => {
+document.querySelector(".nav-toggler").addEventListener("click", () => {
     document.querySelector(".timtim").classList.toggle("open");
-    navToggler.classList.toggle("open");
+    document.querySelector(".nav-toggler").classList.toggle("open");
 });
 
-/* ============================= Language Switcher ============================= */
-// Update the language icon based on current language
-function updateLanguageIcon() {
-    const icon = document.getElementById('language-icon');
-    if (currentLanguage === 'en') {
-        icon.className = 'flag-icon flag-icon-us'; // Show US flag when site is in English
-    } else {
-        icon.className = 'flag-icon flag-icon-br'; // Show Brazilian flag when site is in Portuguese
+/* ============================= Portfolio Filter ============================= */
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        document.querySelectorAll(".portfolio-item").forEach(item => {
+            item.classList.toggle("hidden", filter !== "all" && item.dataset.status !== filter);
+        });
+    });
+});
+
+/* ============================= Init ============================= */
+applyLanguage();
+
+// Open the section named in the URL (e.g. a link straight to #portfolio)
+(function openFromHash() {
+    const target = location.hash.slice(1);
+    const index = Array.from(allSection).findIndex(section => section.id === target);
+    if (index > 0) {
+        allSection[activeSectionIndex].classList.remove("active");
+        allSection[index].classList.add("active");
+        activeSectionIndex = index;
+        updateNav(target);
     }
-}
-
-// Language switcher click handler
-document.querySelector(".language-switcher").addEventListener("click", () => {
-    currentLanguage = currentLanguage === "en" ? "pt" : "en";
-    updateContent();
-    updateLanguageIcon();
-});
-
-// Initialize the correct icon on page load
-updateLanguageIcon();
+})();

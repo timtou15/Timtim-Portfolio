@@ -1,118 +1,66 @@
-# Timtim-Portfolio  
+# Timtim Portfolio
 
-Welcome to **Timtim Portfolio**! This is a personal portfolio website designed to showcase skills, services, and projects. It serves as a professional platform for web development and design.  
+Portfólio pessoal de **Luiz Carlos Gomes Cabral (Timtim)**, engenheiro da computação e desenvolvedor web.
+*Personal portfolio of Luiz Carlos Gomes Cabral (Timtim), computer engineer and web developer.*
 
----
+![Página inicial](images/portfolio/portfolio-site.jpg)
 
-## 🚀 Features  
+## Projetos em destaque / Featured projects
 
-- **Responsive Design** - Fully optimized for mobile, tablet, and desktop devices.  
-- **Dynamic Navigation** - Smooth transitions between sections using animations.  
-- **Light/Dark Mode Toggle** - Supports light and dark themes for enhanced user experience.  
-- **Customizable Color Themes** - Multiple predefined color schemes to match preferences.  
-- **Interactive Animations** - Engaging visual effects with smooth transitions.  
-- **Contact Form Integration** - Allows users to send direct messages via the form.  
-- **SEO Optimization** - Enhanced for search engine visibility.  
-- **Language Support** - Multilingual readiness for broader reach.  
+| Projeto | Status | Stack | Links |
+| --- | --- | --- | --- |
+| **CaseGuard**: console de operações de suporte e risco (fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, QA e trilha de auditoria) | 🚧 Em construção | JavaScript (ES Modules), Node.js test runner | código em breve |
+| **Explorador Pokémon**: explore 10 mil+ Pokémon com busca, filtros e favoritos | ✅ Concluído | React, TypeScript, Tailwind CSS, Vite, PokéAPI | [código](https://github.com/timtou15/pokemon-explorer-project) |
+| **Este portfólio** | ✅ Concluído | HTML, CSS, JavaScript | [código](https://github.com/timtou15/Timtim-Portfolio) |
 
----
+## Recursos / Features
 
-## 📁 Folder Structure  
+- Navegação animada entre seções e menu lateral responsivo
+- Português e inglês (detecta o idioma do navegador e lembra a escolha); currículo em PT ou EN conforme o idioma
+- Tema claro e escuro e cinco cores de destaque
+- Seção de projetos em cards, com status (concluído / em construção), tecnologias, links e filtro
+- Experiência profissional e formação em linha do tempo
+- Metadados Open Graph para um preview bonito ao compartilhar o link no LinkedIn
+- Formulário de contato pronto para Netlify Forms
 
+## Estrutura / Structure
 
+```
 Timtim-Portfolio/
+├── index.html
 ├── css/
 │   ├── style.css
-│   ├── skins/
-│   │   ├── color-1.css
-│   │   ├── color-2.css
-│   │   ├── color-3.css
-│   │   ├── color-4.css
-│   │   ├── color-5.css
-│   │   ├── style-switcher.css
+│   └── skins/              # color-1 … color-5 e o seletor de tema
 ├── js/
-│   ├── script.js
-│   ├── style-switcher.js
+│   ├── script.js           # traduções (data-i18n), navegação, filtro de projetos
+│   └── style-switcher.js   # cores e modo escuro
 ├── images/
 │   ├── hero.png
-│   ├── portfolio/
-│   │   ├── portfolio-1.jpg
-│   │   ├── portfolio-2.jpg
-├── index.html
+│   └── portfolio/          # capas dos projetos
+├── Curriculo_Luiz_Cabral_PT.pdf
+└── CV_Luiz_Cabral_EN.pdf
+```
 
+## Como adicionar um projeto / Adding a project
 
-## ⚙️ Technologies Used  
+1. Coloque a imagem de capa em `images/portfolio/` (proporção 16:10).
+2. Copie um bloco `<article class="portfolio-item">` em `index.html` e use `data-status="done"` ou `data-status="wip"`.
+3. Para textos traduzidos, use `data-i18n="projects.<nome>.desc"` e adicione a chave em `pt` e `en` no objeto `translations` de `js/script.js`.
 
-- **Frontend**: HTML5, CSS3, JavaScript (Vanilla JS)  
-- **Frameworks**: Bootstrap  
-- **Libraries**: FontAwesome, Typed.js  
-- **Fonts**: Google Fonts (Poppins, Nunito)  
+## Rodar localmente / Run locally
 
----
+Abra o `index.html` no navegador ou sirva a pasta:
 
-## 🌟 Key Functionalities  
+```bash
+python -m http.server 8000
+```
 
-### 1. **Theme Customization**  
-- **Color Scheme Switcher** - Dynamic change of color themes with pre-configured options.  
-- **Light/Dark Mode** - Toggle between light and dark themes for better visibility and user preference.  
+## Contato / Contact
 
-### 2. **Navigation & Animations**  
-- **Smooth Scrolling** - Transitions between sections using slide animations.  
-- **Mobile Menu Support** - Collapsible menu designed for smaller screens.  
+- LinkedIn: [Luiz Carlos](https://www.linkedin.com/in/luiz-carlos-g-431472240/)
+- GitHub: [timtou15](https://github.com/timtou15)
+- E-mail: luizgomescabral3@gmail.com
 
-### 3. **Interactive Services Section**  
-Displays services provided, including:  
-- Mobile-Friendly Designs  
-- Interactive Web Applications  
-- SEO Enhancement  
-- Visual Identity Design  
+## Licença / License
 
-### 4. **Portfolio Section**  
-- Displays previous projects with preview images.  
-
-### 5. **Contact Form**  
-- Allows visitors to send inquiries directly through the website.  
-
----
-
-## 🛠️ How to Use  
-
-1. **Clone Repository**  
-bash
-git clone https://github.com/timtou15/Timtim-Portfolio.git
-
-
-
-2. **Open HTML File**  
-Navigate to the directory and open `index.html` in any browser.  
-
----
-
-## 🎨 Customization Guide  
-
-- **Color Themes**  
-  Modify the color schemes in `css/skins/`. Each color theme can be customized to fit personal style.  
-
-- **Text and Content**  
-  Update text within `index.html` in sections like **"About Me," "Services,"** and **"Portfolio."**  
-
-- **Images**  
-  Replace the placeholder images in the `images/portfolio/` folder.  
-
----
-
-## 🔗 Contact Information  
-
-- **Author**: Luiz Carlos *(a.k.a. Timtim)*  
-- **LinkedIn**: [Luiz Carlos](https://www.linkedin.com/in/luiz-carlos-g-431472240/)  
-
----
-
-## 📜 License  
-
-This project is licensed under the **MIT License**.  
-You are free to use, modify, and distribute it with proper attribution.  
-
----
-
-**Thank you for visiting! 😊**  
+MIT
