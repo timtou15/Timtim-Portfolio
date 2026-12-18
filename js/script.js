@@ -107,6 +107,8 @@ const translations = {
         "form.error": "Não foi possível enviar pelo site agora.",
         "form.fallback": "Enviar pelo meu e-mail",
         "form.reason": "Motivo",
+        "form.slow": "O serviço de envio está lento. Aguarde mais um pouco...",
+        "form.timeout": "O serviço demorou demais para confirmar. Sua mensagem pode ter chegado; para garantir, use:",
         "form.alternative": "Enviar pela página do FormSubmit",
 
         "switcher.colors": "Cores do tema"
@@ -216,6 +218,8 @@ const translations = {
         "form.error": "Couldn't send through the site right now.",
         "form.fallback": "Send from my email app",
         "form.reason": "Reason",
+        "form.slow": "The sending service is slow. Please wait a little longer...",
+        "form.timeout": "The service took too long to confirm. Your message may have arrived; to be sure, use:",
         "form.alternative": "Send through the FormSubmit page",
 
         "switcher.colors": "Theme Colors"
@@ -394,7 +398,8 @@ contactForm.addEventListener("submit", async e => {
     status.className = "form-status";
     status.textContent = "";
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    const slowNotice = setTimeout(() => { status.textContent = t["form.slow"]; }, 8000);
 
     try {
         // FormData keeps this a "simple" request, so the browser needs no CORS preflight
@@ -414,8 +419,10 @@ contactForm.addEventListener("submit", async e => {
     } catch (err) {
         console.error("Contact form:", err);
         status.classList.add("error");
-        const reason = err.name === "AbortError" ? "timeout" : err.message;
-        status.textContent = `${t["form.error"]} ${t["form.reason"]}: ${reason}. `;
+        // A timeout does not mean the message was lost, so do not say it failed
+        status.textContent = err.name === "AbortError"
+            ? `${t["form.timeout"]} `
+            : `${t["form.error"]} ${t["form.reason"]}: ${err.message}. `;
         // Second path: a regular form post, which does not depend on fetch
         const alternative = document.createElement("a");
         alternative.href = contactForm.action;
@@ -434,6 +441,7 @@ contactForm.addEventListener("submit", async e => {
         status.appendChild(link);
     } finally {
         clearTimeout(timeout);
+        clearTimeout(slowNotice);
         button.disabled = false;
         button.textContent = t["form.send"];
     }
