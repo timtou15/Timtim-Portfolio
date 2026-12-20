@@ -89,6 +89,7 @@ const translations = {
         "projects.petshop.desc": "Agendamento em etapas com calendário próprio, perfis dos pets com vacinas e painel da equipe com arrastar e soltar e gráficos. Funciona sem internet.",
         "projects.store.name": "Loja de hardware",
         "projects.store.desc": "Loja de demonstração com 67 produtos, montador de PC que confere a compatibilidade, comparador, busca que aceita erro de digitação e carrinho completo.",
+        "projects.rebijoux.desc": "Joias de ouro reciclado de uma marca francesa, com passaporte digital conferido ao vivo na Ethereum e certificados registrados no Bitcoin, sem carteira e sem taxa. Em três idiomas.",
 
         "contact.title": "Contato",
         "contact.questions": "VAMOS CONVERSAR?",
@@ -199,6 +200,7 @@ const translations = {
         "projects.petshop.desc": "Step-by-step booking with a custom calendar, pet profiles with vaccines, and a staff board with drag and drop and charts. Works offline. In Portuguese.",
         "projects.store.name": "Hardware store",
         "projects.store.desc": "Demo store with 67 products, a PC builder that checks compatibility, product comparison, typo-tolerant search and a full cart. In Portuguese.",
+        "projects.rebijoux.desc": "Recycled gold jewellery from a French brand, with a digital passport checked live on Ethereum and certificates timestamped on Bitcoin, with no wallet and no fee. In three languages.",
 
         "contact.title": "Contact Me",
         "contact.questions": "LET'S TALK?",

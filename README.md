@@ -13,6 +13,7 @@ Portfólio pessoal de **Luiz Carlos Gomes Cabral (Timtim)**, engenheiro da compu
 | **Explorador Pokémon**: explore mais de 1.300 Pokémon e formas com busca, filtros, evoluções, times, batalha e modo offline | ✅ Concluído | React, TypeScript, Tailwind CSS, Vite, PokéAPI | [demo](https://timtou15.github.io/pokemon-explorer-project/) · [código](https://github.com/timtou15/pokemon-explorer-project) |
 | **Pet Shop Mania**: agendamento em etapas com calendário próprio, perfis dos pets e painel da equipe com arrastar e soltar | ✅ Concluído | HTML, CSS, JavaScript | [demo](https://timtou15.github.io/Timtim-Portfolio/projetos/pet-shop-mania/) · [código](projetos/pet-shop-mania) |
 | **Celulares & Cia**: loja de demonstração com montador de PC, comparador, busca tolerante a erros e carrinho | ✅ Concluído | HTML, CSS, JavaScript | [demo](https://timtou15.github.io/Timtim-Portfolio/projetos/celulares-e-cia/) · [código](projetos/celulares-e-cia) |
+| **Rebijoux**: joias de ouro reciclado com passaporte conferido ao vivo na Ethereum e certificados registrados no Bitcoin | ✅ Concluído | HTML, CSS, JavaScript, Ethereum, Bitcoin | [demo](https://timtou15.github.io/Timtim-Portfolio/projetos/rebijoux/) · [código](projetos/rebijoux) |
 | **Este portfólio** | ✅ Concluído | HTML, CSS, JavaScript | [código](https://github.com/timtou15/Timtim-Portfolio) |
 
 ## Recursos / Features

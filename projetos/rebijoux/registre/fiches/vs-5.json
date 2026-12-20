@@ -1,0 +1,30 @@
+{
+  "ref": "VS-5",
+  "name": "Cœur Fondu",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Colliers et pendentifs"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Or jaune 18 carats"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Diamant de 2,5 mm"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Chaque cœur est façonné un par un, avec sa propre texture."
+    }
+  ],
+  "image": "images/violette/vs-5a.webp",
+  "image_details": {
+    "sha256": "7e03004391c9a6991234f6637f8c8b1771c4875fc277876be087a41805aefe04",
+    "width": 800,
+    "height": 800
+  },
+  "source": "https://violettestehli.com/fr/products/coeur-en-fusion-or"
+}

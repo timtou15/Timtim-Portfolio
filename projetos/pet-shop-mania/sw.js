@@ -1,5 +1,5 @@
 /* Gerado por build.mjs. */
-const CACHE = 'pet-shop-mania@a7d0ed9403';
+const CACHE = 'pet-shop-mania@56a83a0f10';
 const FILES = [
   "index.html",
   "servicos.html",

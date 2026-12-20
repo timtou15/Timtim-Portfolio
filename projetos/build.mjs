@@ -1,4 +1,4 @@
-/* Gera as páginas HTML dos dois sites a partir de src/, sem dependências.
+/* Gera as páginas HTML dos três sites a partir de src/, sem dependências.
    node build.mjs          grava os arquivos
    node build.mjs --check  só confere se o que está gravado é o resultado de src/ */
 import { createHash } from 'node:crypto';
@@ -7,6 +7,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pet from './src/pet.mjs';
 import loja from './src/loja.mjs';
+import rebijoux from './src/rebijoux.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const check = process.argv.includes('--check');
@@ -24,9 +25,11 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true })
 /* Primeiro tema salvo, depois o do sistema. Roda antes da primeira pintura para não piscar. */
 const THEME = "document.documentElement.dataset.theme=(()=>{try{const t=localStorage.getItem('tema');if(t)return t}catch{}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()";
 
+/* up é o caminho até a raiz do site: vazio na raiz, '../' nas pastas de outros idiomas. */
 function render(site, page) {
+  const { lang = 'pt-BR', up = '' } = page;
   return `<!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="${lang}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,34 +40,34 @@ function render(site, page) {
   <meta property="og:description" content="${page.description}">
   <meta property="og:image" content="${site.cover}">
   <meta name="theme-color" content="${site.color}">
-  <link rel="icon" href="${site.icon}">
-  <link rel="apple-touch-icon" href="${site.icon}">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="${up}${site.icon}">
+  <link rel="apple-touch-icon" href="${up}${site.icon}">
+${page.head ?? ''}  <link rel="manifest" href="${up}manifest.webmanifest">
   <script>${THEME}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="${site.fonts}">
-  <link rel="stylesheet" href="../shared/css/base.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="module" blocking="render" src="js/pages/${page.script || page.file.replace('.html', '')}.js"></script>
+  <link rel="stylesheet" href="${up}../shared/css/base.css">
+  <link rel="stylesheet" href="${up}css/style.css">
+  <script type="module" blocking="render" src="${up}js/pages/${page.script || page.file.replace('.html', '')}.js"></script>
 </head>
 <body>
-${site.header(page.file).trim()}
+${site.header(page.file, page).trim()}
   <main id="conteudo">
 ${page.body.replace(/^\n+|\s+$/g, '')}
   </main>
-${site.footer.trim()}
+${(page.footer ?? site.footer).trim()}
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
 `;
 }
 
-for (const site of [pet, loja]) {
+for (const site of [pet, loja, rebijoux]) {
   const dir = join(root, site.dir);
   for (const page of site.pages) emit(join(dir, page.file), render(site, page));
   emit(join(dir, 'manifest.webmanifest'), `${JSON.stringify({
-    name: site.name, short_name: site.name, lang: 'pt-BR', start_url: 'index.html', scope: './', display: 'standalone',
+    name: site.name, short_name: site.name, lang: site.lang ?? 'pt-BR', start_url: 'index.html', scope: './', display: 'standalone',
     background_color: site.color, theme_color: site.color, icons: site.icons
   }, null, 2)}\n`);
 

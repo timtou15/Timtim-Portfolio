@@ -1,0 +1,30 @@
+{
+  "ref": "VS-12",
+  "name": "Serket",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Vermeil"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Grenat rouge et saphir rose"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Le moulage d’un scorpion du Luberon, dédié à la déesse égyptienne qui protège les âmes."
+    }
+  ],
+  "image": "images/violette/vs-12a.webp",
+  "image_details": {
+    "sha256": "af7c6d28b8922f821526162a28c36c9400140d60b57c5e516ba646bbb724ee2d",
+    "width": 800,
+    "height": 800
+  },
+  "source": "https://violettestehli.com/fr/products/sekret"
+}

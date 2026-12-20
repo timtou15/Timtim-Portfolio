@@ -1,0 +1,30 @@
+{
+  "ref": "VS-6",
+  "name": "Céleste",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Colliers et pendentifs"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Diamant de laboratoire, opales et perle baroque"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Un petit ciel gravé à la main, avec une perle suspendue."
+    }
+  ],
+  "image": "images/violette/vs-6a.webp",
+  "image_details": {
+    "sha256": "9cef922e240ba5142e28ff3482a650765378b52ac23a5d500e675ded6d32936e",
+    "width": 900,
+    "height": 900
+  },
+  "source": "https://violettestehli.com/fr/products/diamond-opal-and-pearl-celestial-tag-pendant"
+}

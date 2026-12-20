@@ -1,0 +1,30 @@
+{
+  "ref": "VS-2",
+  "name": "Vena Amoris",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Or jaune ou platine"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Diamants"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Deux alliances ondulées, nommées d’après la veine que les Romains reliaient au cœur."
+    }
+  ],
+  "image": "images/violette/vs-2a.webp",
+  "image_details": {
+    "sha256": "04e482fb17f1cc07ac4890b40131fd2f42aca011293be204b3271ef300c9dc80",
+    "width": 900,
+    "height": 900
+  },
+  "source": "https://violettestehli.com/fr/products/vena-amoris-wedding-bands"
+}

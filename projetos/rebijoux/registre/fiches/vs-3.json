@@ -1,0 +1,30 @@
+{
+  "ref": "VS-3",
+  "name": "Torsade",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Or jaune 18 carats"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Six diamants de laboratoire"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Un anneau massif, torsadé comme une corde et sculpté à la main."
+    }
+  ],
+  "image": "images/violette/vs-3a.webp",
+  "image_details": {
+    "sha256": "01fd326f2d7f824905a96fe9f09a5ba083dc452aa7a9d6dfeb0b584b625318c4",
+    "width": 900,
+    "height": 828
+  },
+  "source": "https://violettestehli.com/fr/products/torsade-ring"
+}

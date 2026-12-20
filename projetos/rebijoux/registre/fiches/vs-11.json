@@ -1,0 +1,26 @@
+{
+  "ref": "VS-11",
+  "name": "Reef",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Boucles d’oreilles"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Des fragments de corail rejetés par une tempête, moulés pour rappeler ce qu’il faut protéger."
+    }
+  ],
+  "image": "images/violette/vs-11a.webp",
+  "image_details": {
+    "sha256": "4c6c91775fa84915da622e147396b31a8f30109280b92a08ea76c3de4eb02a01",
+    "width": 900,
+    "height": 900
+  },
+  "source": "https://violettestehli.com/fr/products/reef-earrings"
+}

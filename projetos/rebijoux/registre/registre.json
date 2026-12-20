@@ -1,0 +1,231 @@
+{
+  "name": "Registre Rebijoux",
+  "edition": 2,
+  "documents": [
+    {
+      "id": "certificat-bague",
+      "kind": "certificate",
+      "lang": "fr",
+      "title": "Certificat de la bague émeraude",
+      "file": "certificat-bague-fr.pdf",
+      "sha256": "79552d860cc290256955c327ec49700f72304a0c92f2eb63169ebf1dfe0c486d",
+      "bytes": 283019
+    },
+    {
+      "id": "certificat-lot-2",
+      "kind": "certificate",
+      "lang": "fr",
+      "title": "Certificat du lot d’or n° 2",
+      "file": "certificat-lot-2-fr.pdf",
+      "sha256": "a88ff5dad432397f5a8f643312b4369f1b99ec698d8c8be068dfdab8fd2a125a",
+      "bytes": 312989
+    },
+    {
+      "id": "rapport-tracabilite",
+      "kind": "report",
+      "lang": "fr",
+      "title": "Rapport de traçabilité",
+      "file": "rapport-tracabilite-fr.pdf",
+      "sha256": "2a8a591e596f1170153621d48f6f5f04aeb70968db61325ea454ae6ede2c6dde",
+      "bytes": 200749
+    },
+    {
+      "id": "certificat-bague",
+      "kind": "certificate",
+      "lang": "en",
+      "title": "Emerald ring certificate",
+      "file": "certificat-bague-en.pdf",
+      "sha256": "86221a66e9b51972b2aa9e773b80286a784189ca95097ebfa162d1f2ba72278a",
+      "bytes": 279909
+    },
+    {
+      "id": "certificat-lot-2",
+      "kind": "certificate",
+      "lang": "en",
+      "title": "Gold lot no. 2 certificate",
+      "file": "certificat-lot-2-en.pdf",
+      "sha256": "88f07bfc5e5bf63a8d956020b1837b474a0b953e6a3fe07cd399630f0d79ee23",
+      "bytes": 311202
+    },
+    {
+      "id": "rapport-tracabilite",
+      "kind": "report",
+      "lang": "en",
+      "title": "Traceability report",
+      "file": "rapport-tracabilite-en.pdf",
+      "sha256": "ff96122eee6220eb9c75b9562f57245571887934e5059052184656cad8369848",
+      "bytes": 190519
+    },
+    {
+      "id": "certificat-bague",
+      "kind": "certificate",
+      "lang": "pt",
+      "title": "Certificado do anel de esmeralda",
+      "file": "certificat-bague-pt.pdf",
+      "sha256": "8d746ec674477cbc48d125802c603b301641c8895f6c3cc77da93a4ea3b687f3",
+      "bytes": 287382
+    },
+    {
+      "id": "certificat-lot-2",
+      "kind": "certificate",
+      "lang": "pt",
+      "title": "Certificado do lote de ouro nº 2",
+      "file": "certificat-lot-2-pt.pdf",
+      "sha256": "4e306a02173a316729826e611c502b0f780cc9f8cad28a5e8136e2a5bb01df90",
+      "bytes": 315575
+    },
+    {
+      "id": "rapport-tracabilite",
+      "kind": "report",
+      "lang": "pt",
+      "title": "Relatório de rastreabilidade",
+      "file": "rapport-tracabilite-pt.pdf",
+      "sha256": "5c1057dca52120b54f88e3dbc11394ecdfcd78532a2e9a3ba09c5c4510ace67c",
+      "bytes": 201898
+    },
+    {
+      "id": "vs-1",
+      "kind": "sheet",
+      "ref": "VS-1",
+      "title": "Fleur de Perles",
+      "file": "fiches/vs-1.json",
+      "sha256": "6775a3e23f7c607cc8550fbece5caa002e9b7b6758723759851322c1b9762980",
+      "bytes": 739
+    },
+    {
+      "id": "vs-2",
+      "kind": "sheet",
+      "ref": "VS-2",
+      "title": "Vena Amoris",
+      "file": "fiches/vs-2.json",
+      "sha256": "f20c41b085aeb592e23f6a01c94f6abceda84e4a6a374f3722818c4f41a0a73d",
+      "bytes": 735
+    },
+    {
+      "id": "vs-3",
+      "kind": "sheet",
+      "ref": "VS-3",
+      "title": "Torsade",
+      "file": "fiches/vs-3.json",
+      "sha256": "ac6b35cf15bbb6ecb1e74bfc397b8a1ffc582dba44f163b03a153771f5fcec72",
+      "bytes": 712
+    },
+    {
+      "id": "vs-4",
+      "kind": "sheet",
+      "ref": "VS-4",
+      "title": "Big Love",
+      "file": "fiches/vs-4.json",
+      "sha256": "6fbf4a5dea80501a89a4a1fe7b94d925793a9bc3e0a2375b432c4f151cc3d635",
+      "bytes": 633
+    },
+    {
+      "id": "vs-5",
+      "kind": "sheet",
+      "ref": "VS-5",
+      "title": "Cœur Fondu",
+      "file": "fiches/vs-5.json",
+      "sha256": "a365216f2025f93dc67a5fb70ba82d20d0ba380c9aacf6539872506749e6f856",
+      "bytes": 723
+    },
+    {
+      "id": "vs-6",
+      "kind": "sheet",
+      "ref": "VS-6",
+      "title": "Céleste",
+      "file": "fiches/vs-6.json",
+      "sha256": "aab7b2f1175cfdcf39f05338a7357b817cb26b30d394cb8d7fe97f0ac0a83a0b",
+      "bytes": 768
+    },
+    {
+      "id": "vs-7",
+      "kind": "sheet",
+      "ref": "VS-7",
+      "title": "Lithos",
+      "file": "fiches/vs-7.json",
+      "sha256": "80fd396eeb0b91c3f45349dd807258cd620658129b20cc35471a604cd9a4bb79",
+      "bytes": 738
+    },
+    {
+      "id": "vs-8",
+      "kind": "sheet",
+      "ref": "VS-8",
+      "title": "Corail",
+      "file": "fiches/vs-8.json",
+      "sha256": "31469bb64455b5d09077bc50649e3e2ab1e140587e164f53f8ba89c82d03a29e",
+      "bytes": 655
+    },
+    {
+      "id": "vs-9",
+      "kind": "sheet",
+      "ref": "VS-9",
+      "title": "Parhelion",
+      "file": "fiches/vs-9.json",
+      "sha256": "a2b5988c82bdb7923d73ffcdc7a6e9d97d3055266c3e065f269b0c98770b70e3",
+      "bytes": 696
+    },
+    {
+      "id": "vs-10",
+      "kind": "sheet",
+      "ref": "VS-10",
+      "title": "Rough-Cut Cosmos",
+      "file": "fiches/vs-10.json",
+      "sha256": "6c17eff2aab4fdba1a311325505e973a3299f377f84c0dbfc456c9603f5ad643",
+      "bytes": 741
+    },
+    {
+      "id": "vs-11",
+      "kind": "sheet",
+      "ref": "VS-11",
+      "title": "Reef",
+      "file": "fiches/vs-11.json",
+      "sha256": "f08fa629d7783369be3aa8d4d85923414e2e4192fec701f5aa0a486f6d43e31b",
+      "bytes": 665
+    },
+    {
+      "id": "vs-12",
+      "kind": "sheet",
+      "ref": "VS-12",
+      "title": "Serket",
+      "file": "fiches/vs-12.json",
+      "sha256": "a05ba4a644caadb52c5395f2207a0a60f780010fb8b9ef54ed8d38a31252f9e6",
+      "bytes": 726
+    },
+    {
+      "id": "reception",
+      "kind": "private",
+      "title": "Bon de réception de la fonderie",
+      "sha256": "a4ee249e6e205b2afe38b4ec00e9fa2c43f6f47d573ce6cf16af9c99e4c02af5"
+    },
+    {
+      "id": "rachat",
+      "kind": "private",
+      "title": "Facture de rachat des bijoux",
+      "sha256": "3fdfd48e3e2197b1d292f2989c8caff3e233c22f0cd80f0e1806ad14256857dc"
+    },
+    {
+      "id": "traitement",
+      "kind": "private",
+      "title": "Frais de traitement de la fonderie",
+      "sha256": "da9c61e78c780af39164018b2eed5e243a887c5ebe218ead9dbfc1296b22197d"
+    },
+    {
+      "id": "virement",
+      "kind": "private",
+      "title": "Avis de transfert de l’or pur",
+      "sha256": "6306272986ecc24f37cbee0ffbde57c9e02761cfa3cab031f51c179b96281598"
+    },
+    {
+      "id": "vente-or",
+      "kind": "private",
+      "title": "Facture de l’or fourni à l’atelier",
+      "sha256": "8a2f0bbf72ea75d77425e72c3e7241902cb7af6d7a25dfb637cddb3857c47cb0"
+    },
+    {
+      "id": "facture-bague",
+      "kind": "private",
+      "title": "Facture de la bague",
+      "sha256": "ea7f117423f893231db0c68ac2e39b247eeacbd8c873cac55395abebb5e86b4c"
+    }
+  ]
+}

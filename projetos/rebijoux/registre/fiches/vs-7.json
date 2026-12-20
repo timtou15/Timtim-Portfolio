@@ -1,0 +1,30 @@
+{
+  "ref": "VS-7",
+  "name": "Lithos",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Colliers et pendentifs"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Émeraude, saphirs et citrine"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Le moulage d’une pointe de flèche en silex du Néolithique."
+    }
+  ],
+  "image": "images/violette/vs-7a.webp",
+  "image_details": {
+    "sha256": "65547284cc813d2652574ca4bb2f235a48da3148d9fa311b73800aad958ba9e4",
+    "width": 900,
+    "height": 900
+  },
+  "source": "https://violettestehli.com/fr/products/lithos-pendant-sterling-silver"
+}

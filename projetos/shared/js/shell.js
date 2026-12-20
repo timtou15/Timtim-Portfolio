@@ -1,6 +1,9 @@
 /* Comportamentos comuns a todas as páginas: menu, tema, avisos, diálogos e uso offline. */
 import { $, $$ } from './dom.js';
 
+/* Textos falados por leitores de tela. Um site em outro idioma passa os seus em initShell({ labels }). */
+let labels = { open: 'Abrir menu', close: 'Fechar menu', light: 'Usar tema claro', dark: 'Usar tema escuro' };
+
 let toastTimer;
 /* toast('Removido.', { label: 'Desfazer', run: fn }) ou { label: 'Ver', href: 'x.html' } */
 export function toast(message, action) {
@@ -25,7 +28,7 @@ function initMenu() {
   const menu = $('#menu');
   const set = (open) => {
     button.setAttribute('aria-expanded', open);
-    button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    button.setAttribute('aria-label', open ? labels.close : labels.open);
     menu.classList.toggle('open', open);
   };
   button.addEventListener('click', () => set(!menu.classList.contains('open')));
@@ -45,7 +48,7 @@ export function toggleTheme() {
 }
 function paintThemeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', dark ? 'Usar tema claro' : 'Usar tema escuro'));
+  $$('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-label', dark ? labels.light : labels.dark));
 }
 
 /* Clique fora ou em [data-close] fecha qualquer <dialog>. O foco volta sozinho. */
@@ -56,7 +59,7 @@ function initDialogs() {
   });
 }
 
-function initOffline() {
+function initOffline(worker) {
   const note = $('#offline');
   const paint = () => { note.hidden = navigator.onLine; };
   window.addEventListener('online', paint);
@@ -64,15 +67,16 @@ function initOffline() {
   paint();
   if ('serviceWorker' in navigator) {
     // Espera a pessoa começar a usar o site, para não disputar rede com a página que ela abrir em seguida
-    const register = () => navigator.serviceWorker.register('sw.js').catch(() => { /* o site funciona sem ele */ });
+    const register = () => navigator.serviceWorker.register(worker).catch(() => { /* o site funciona sem ele */ });
     window.addEventListener('load', () => setTimeout(register, 3000));
   }
 }
 
-export function initShell() {
+export function initShell(options = {}) {
+  labels = { ...labels, ...options.labels };
   initMenu();
   initDialogs();
-  initOffline();
+  initOffline(options.worker ?? 'sw.js');
   paintThemeButton();
   $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', toggleTheme));
 }

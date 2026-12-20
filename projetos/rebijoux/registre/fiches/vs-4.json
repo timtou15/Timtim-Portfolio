@@ -1,0 +1,26 @@
+{
+  "ref": "VS-4",
+  "name": "Big Love",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Une chevalière brute en forme de cœur, pour toutes les mains."
+    }
+  ],
+  "image": "images/violette/vs-4a.webp",
+  "image_details": {
+    "sha256": "76cd110d509d68c9d1869495dd1136083f5b68bc195490de75b51c75eb5544f2",
+    "width": 900,
+    "height": 900
+  },
+  "source": "https://violettestehli.com/fr/products/big-love-signet-argent-massif"
+}

@@ -1,0 +1,3 @@
+# Cada byte conta: o Git não pode trocar as quebras de linha destes arquivos
+registre/** -text
+images/violette/** -text

@@ -1,5 +1,5 @@
 /* Gerado por build.mjs. */
-const CACHE = 'celulares-e-cia@9c164611f4';
+const CACHE = 'celulares-e-cia@5ddd9ebd15';
 const FILES = [
   "index.html",
   "produtos.html",

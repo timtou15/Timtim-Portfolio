@@ -1,0 +1,30 @@
+{
+  "ref": "VS-9",
+  "name": "Parhelion",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Pierre au choix"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Une bague solaire, nommée d’après un halo rare autour du soleil."
+    }
+  ],
+  "image": "images/violette/vs-9a.webp",
+  "image_details": {
+    "sha256": "1b482bd6f61beea02878fc319bef1f2c3e9a97165770e138726b79caa4917505",
+    "width": 900,
+    "height": 828
+  },
+  "source": "https://violettestehli.com/fr/products/parhelion"
+}

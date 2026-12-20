@@ -1,0 +1,30 @@
+{
+  "ref": "VS-10",
+  "name": "Rough-Cut Cosmos",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Colliers et pendentifs"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Quatre pierres au choix"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Une médaille brute, gravée et sertie comme une carte du ciel."
+    }
+  ],
+  "image": "images/violette/vs-10a.webp",
+  "image_details": {
+    "sha256": "c15e0e26fdf782b2743c69da6302081e49af037228a972fd37b2224eb8d39b78",
+    "width": 500,
+    "height": 500
+  },
+  "source": "https://violettestehli.com/fr/products/rough-cut-cosmos-medallion"
+}

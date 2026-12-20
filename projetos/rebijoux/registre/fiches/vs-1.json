@@ -1,0 +1,30 @@
+{
+  "ref": "VS-1",
+  "name": "Fleur de Perles",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Pierres",
+      "value": "Perles d’eau douce"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Des pétales texturés à la main accueillent un bouquet de perles roses, blanches et dorées."
+    }
+  ],
+  "image": "images/violette/vs-1a.webp",
+  "image_details": {
+    "sha256": "8583a8153b6e75b9403fa27803b03a58c9b7d36ee850ccadcf76e88cfb08da89",
+    "width": 900,
+    "height": 732
+  },
+  "source": "https://violettestehli.com/fr/products/fleur-de-perles"
+}

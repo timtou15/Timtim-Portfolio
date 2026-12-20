@@ -1,0 +1,26 @@
+{
+  "ref": "VS-8",
+  "name": "Corail",
+  "created_by": "Violette Stehli",
+  "attributes": [
+    {
+      "trait_type": "Type",
+      "value": "Bagues"
+    },
+    {
+      "trait_type": "Métal",
+      "value": "Argent massif"
+    },
+    {
+      "trait_type": "Histoire",
+      "value": "Moulée sur un corail trouvé sur une plage lointaine, l’une des premières pièces de l’atelier."
+    }
+  ],
+  "image": "images/violette/vs-8a.webp",
+  "image_details": {
+    "sha256": "e0bf826db9c7799a5cc57ccaf1229af01dc998b1a6736c906fff4a80037e20f2",
+    "width": 800,
+    "height": 800
+  },
+  "source": "https://violettestehli.com/fr/products/coral-ring-copy"
+}

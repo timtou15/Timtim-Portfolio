@@ -2,10 +2,11 @@
   "name": "projetos-portfolio",
   "private": true,
   "type": "module",
-  "description": "Pet Shop Mania e Celulares & Cia: sites de demonstração em HTML, CSS e JavaScript, sem dependências.",
+  "description": "Pet Shop Mania, Celulares & Cia e Rebijoux: sites de demonstração em HTML, CSS e JavaScript, sem dependências.",
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --check",
+    "registre": "node registre.mjs",
     "test": "node --test"
   },
   "engines": { "node": ">=22" }
