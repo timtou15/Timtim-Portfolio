@@ -1,7 +1,16 @@
 /* Catálogo da loja. Preços ilustrativos. */
+import { PECAS, EXTRAS } from './pecas.js';
+
 export const CATEGORIES = {
   placas: 'Placas de vídeo',
-  componentes: 'Componentes',
+  processadores: 'Processadores',
+  'placas-mae': 'Placas-mãe',
+  memorias: 'Memórias',
+  armazenamento: 'Armazenamento',
+  fontes: 'Fontes',
+  refrigeracao: 'Refrigeração',
+  gabinetes: 'Gabinetes',
+  monitores: 'Monitores',
   consoles: 'Consoles',
   controles: 'Controles',
   perifericos: 'Periféricos',
@@ -13,8 +22,8 @@ export const PRODUCTS = (() => {
   // Imagem principal seguida da galeria com fundo branco, quando existe
   const gallery = (main, base) => [main, ...['', 1, 2, 3].map((n) => `${base}-white-background${n}`)];
   const rtx = (id, name, brand, price, main, base, about, cooling) => ({
-    id, name, brand, price, cat: 'placas', part: 'gpu', fit: { watts: 350, loop: cooling.startsWith('Líquido') }, tag: '24 GB GDDR6X', images: gallery(main, base), about,
-    specs: { GPU: 'NVIDIA GeForce RTX 3090', 'Memória': '24 GB GDDR6X', 'Barramento': '384 bits', 'Núcleos CUDA': '10.496', 'Resfriamento': cooling, 'Conexão': 'PCI Express 4.0 x16' }
+    id, name, brand, price, cat: 'placas', part: 'gpu', fit: { watts: 350, length: cooling.startsWith('Líquido') ? 300 : 320, score: 170, loop: cooling.startsWith('Líquido') }, tag: '24 GB GDDR6X', images: gallery(main, base), about,
+    specs: { GPU: 'NVIDIA GeForce RTX 3090', 'Memória': '24 GB GDDR6X', 'Barramento': '384 bits', 'Núcleos CUDA': '10.496', 'Resfriamento': cooling, Consumo: '350 W', Comprimento: cooling.startsWith('Líquido') ? '300 mm' : '320 mm', 'Indicada para': 'Jogos em 4K', 'Conexão': 'PCI Express 4.0 x16' }
   });
   const item = (cat, id, name, brand, price, tag, images, about, specs) =>
     ({ id, name, brand, price, cat, tag, images: [].concat(images), about, specs });
@@ -116,53 +125,26 @@ export const PRODUCTS = (() => {
     item('acessorios', 'apple-watch-series-7', 'Apple Watch Series 7', 'Apple', 2499, '45 mm', 'watch-series-7',
       'Caixa de alumínio de 45 mm, pulseira esportiva e tela sempre ativa.', { Caixa: 'Alumínio, 45 mm', Tela: 'Sempre ativa', 'Resistência à água': '50 metros' }),
 
-    piece('cpu', { socket: 'AM4', watts: 65, boxedCooler: true }, item('componentes', 'ryzen-5-5600x', 'Processador Ryzen 5 5600X', 'AMD', 899, '6 núcleos, AM4', art('cpu-ryzen-5'),
-      'Ótimo custo para jogos, já com cooler na caixa.', { Soquete: 'AM4', 'Núcleos': '6 núcleos, 12 threads', Consumo: '65 W', 'Cooler incluso': 'Sim' })),
-    piece('cpu', { socket: 'AM4', watts: 105 }, item('componentes', 'ryzen-7-5800x', 'Processador Ryzen 7 5800X', 'AMD', 1499, '8 núcleos, AM4', art('cpu-ryzen-7'),
-      'Oito núcleos para jogar e transmitir ao mesmo tempo.', { Soquete: 'AM4', 'Núcleos': '8 núcleos, 16 threads', Consumo: '105 W', 'Cooler incluso': 'Não' })),
-    piece('cpu', { socket: 'LGA1700', watts: 190 }, item('componentes', 'core-i7-12700k', 'Processador Core i7-12700K', 'Intel', 2099, '12 núcleos, LGA1700', art('cpu-i7'),
-      'Mistura núcleos de desempenho e de eficiência, para jogos e edição.', { Soquete: 'LGA1700', 'Núcleos': '12 núcleos, 20 threads', Consumo: '125 W, até 190 W', 'Cooler incluso': 'Não' })),
-    piece('mobo', { socket: 'AM4', ram: 'DDR4' }, item('componentes', 'placa-mae-b550', 'Placa-mãe B550 AM4', 'Cia', 899, 'DDR4, AM4', art('placa-mae-b550'),
-      'Base para processadores Ryzen, com PCI Express 4.0 e espaço para dois SSDs.', { Soquete: 'AM4', 'Memória': 'DDR4', Formato: 'ATX' })),
-    piece('mobo', { socket: 'LGA1700', ram: 'DDR5' }, item('componentes', 'placa-mae-z690', 'Placa-mãe Z690 LGA1700', 'Cia', 1799, 'DDR5, LGA1700', art('placa-mae-z690'),
-      'Para Intel de 12ª geração, com memória DDR5 e suporte a overclock.', { Soquete: 'LGA1700', 'Memória': 'DDR5', Formato: 'ATX' })),
-    piece('ram', { ram: 'DDR4' }, item('componentes', 'memoria-ddr4-32', 'Memória 32 GB DDR4 3600 MHz', 'Cia', 649, '2x 16 GB', art('memoria-ddr4'),
-      'Dois módulos de 16 GB para trabalhar em canal duplo.', { 'Memória': 'DDR4', Capacidade: '32 GB (2x 16 GB)', Velocidade: '3600 MHz' })),
-    piece('ram', { ram: 'DDR5' }, item('componentes', 'memoria-ddr5-32', 'Memória 32 GB DDR5 5600 MHz', 'Cia', 999, '2x 16 GB', art('memoria-ddr5'),
-      'A geração mais nova, com mais banda para jogos e edição.', { 'Memória': 'DDR5', Capacidade: '32 GB (2x 16 GB)', Velocidade: '5600 MHz' })),
-    piece('ssd', {}, item('componentes', 'ssd-nvme-1tb', 'SSD NVMe 1 TB', 'Cia', 499, '1 TB, M.2', art('ssd-1tb'),
-      'Sistema e jogos abrindo em segundos.', { Capacidade: '1 TB', Formato: 'M.2 2280', 'Conexão': 'PCI Express 4.0' })),
-    piece('ssd', {}, item('componentes', 'ssd-nvme-2tb', 'SSD NVMe 2 TB', 'Cia', 899, '2 TB, M.2', art('ssd-2tb'),
-      'Espaço de sobra para a biblioteca inteira.', { Capacidade: '2 TB', Formato: 'M.2 2280', 'Conexão': 'PCI Express 4.0' })),
-    piece('psu', { supplies: 750 }, item('componentes', 'fonte-750w', 'Fonte 750 W 80 Plus Gold', 'Cia', 699, '750 W, modular', art('fonte-750'),
-      'Cabos modulares e boa eficiência.', { 'Potência': '750 W', 'Certificação': '80 Plus Gold', Cabos: 'Modulares' })),
-    piece('psu', { supplies: 1000 }, item('componentes', 'fonte-1000w', 'Fonte 1000 W 80 Plus Gold', 'Cia', 1199, '1000 W, modular', art('fonte-1000'),
-      'Folga para placas de vídeo grandes e overclock.', { 'Potência': '1000 W', 'Certificação': '80 Plus Gold', Cabos: 'Modulares' })),
-    piece('cooler', {}, item('componentes', 'air-cooler', 'Air cooler de torre', 'Cia', 299, 'AM4 e LGA1700', art('air-cooler'),
-      'Torre com ventoinha de 120 mm, simples de instalar.', { Tipo: 'Ar', Ventoinhas: '1 de 120 mm', Soquetes: 'AM4 e LGA1700' })),
-    piece('cooler', {}, item('componentes', 'water-cooler-360', 'Water cooler 360 mm', 'Cia', 899, 'AM4 e LGA1700', art('water-cooler'),
-      'Radiador de três ventoinhas para processadores exigentes.', { Tipo: 'Líquido, selado', Ventoinhas: '3 de 120 mm', Soquetes: 'AM4 e LGA1700' })),
-    piece('case', {}, item('componentes', 'gabinete-vidro', 'Gabinete ATX com lateral de vidro', 'Cia', 549, 'ATX, vidro temperado', art('gabinete'),
-      'Espaço para placas de vídeo longas e radiador de 360 mm.', { Formato: 'ATX', Lateral: 'Vidro temperado', 'Radiador': 'Até 360 mm' })),
-
-    item('perifericos', 'monitor-27-qhd', 'Monitor 27 polegadas QHD 165 Hz', 'Cia', 1899, 'QHD, 165 Hz', art('monitor'),
-      'Imagem nítida e movimento fluido, no ponto para a RTX 3090.', { Tela: '27 polegadas, IPS', 'Resolução': '2560 x 1440', 'Atualização': '165 Hz' }),
-    item('perifericos', 'teclado-mecanico', 'Teclado mecânico ABNT2', 'Cia', 399, 'ABNT2, RGB', art('teclado'),
-      'Teclas com resposta firme e cedilha no lugar certo.', { Layout: 'ABNT2', 'Conexão': 'USB-C', 'Iluminação': 'RGB' }),
-    item('perifericos', 'mouse-gamer', 'Mouse gamer leve', 'Cia', 249, '69 g, 16.000 DPI', art('mouse'),
-      'Leve, com sensor preciso e botões laterais.', { Sensor: '16.000 DPI', Peso: '69 g', 'Conexão': 'USB' }),
-    item('perifericos', 'headset-gamer', 'Headset gamer com microfone', 'Cia', 349, 'P3 e USB', art('headset'),
-      'Almofadas macias e microfone que fica longe do caminho.', { 'Conexão': 'P3 e USB', Microfone: 'Flexível', 'Compatível com': 'PC, PlayStation e Xbox' }),
-    item('perifericos', 'webcam-full-hd', 'Webcam Full HD', 'Cia', 299, '1080p, 60 fps', art('webcam'),
-      'Para reuniões e transmissões, com foco automático.', { 'Resolução': '1080p, 60 fps', Foco: 'Automático', 'Conexão': 'USB' }),
+    piece('cpu', { socket: 'AM4', watts: 65, boxedCooler: true }, item('processadores', 'ryzen-5-5600x', 'Processador Ryzen 5 5600X', 'AMD', 899, '6 núcleos, AM4', ['pecas/ryzen-5-5600x'],
+      'Ótimo custo para jogos, já com cooler na caixa.', { Soquete: 'AM4', 'Núcleos': '6 núcleos, 12 threads', Consumo: '65 W', 'Cooler incluso': 'Sim', 'Vídeo integrado': 'Não', 'Memória': 'DDR4' })),
+    piece('cpu', { socket: 'AM4', watts: 105 }, item('processadores', 'ryzen-7-5800x', 'Processador Ryzen 7 5800X', 'AMD', 1499, '8 núcleos, AM4', ['pecas/ryzen-7-5800x', 'pecas/ryzen-7-5800x-2'],
+      'Oito núcleos para jogar e transmitir ao mesmo tempo.', { Soquete: 'AM4', 'Núcleos': '8 núcleos, 16 threads', Consumo: '105 W', 'Cooler incluso': 'Não', 'Vídeo integrado': 'Não', 'Memória': 'DDR4' })),
+    piece('cpu', { socket: 'LGA1700', watts: 190, igpu: true }, item('processadores', 'core-i7-12700k', 'Processador Core i7-12700K', 'Intel', 2099, '12 núcleos, LGA1700', ['pecas/core-i7-12700k', 'pecas/core-i7-12700k-2', 'pecas/core-i7-12700k-3'],
+      'Mistura núcleos de desempenho e de eficiência, para jogos e edição.', { Soquete: 'LGA1700', 'Núcleos': '12 núcleos, 20 threads', Consumo: '125 W, até 190 W', 'Cooler incluso': 'Não', 'Vídeo integrado': 'Intel UHD 770', 'Memória': 'DDR4 ou DDR5' })),
+    piece('mobo', { socket: 'AM5', ram: 'DDR5', form: 'ATX' }, item('placas-mae', 'placa-mae-b650', 'Placa-mãe B650 AM5', 'Cia', 1099, 'AM5, DDR5', art('placa-mae-b650'),
+      'Marca própria da loja para Ryzen 7000 e 9000, com DDR5 e PCI Express 4.0.', { Soquete: 'AM5', Chipset: 'AMD B650', 'Memória': 'DDR5', Formato: 'ATX' })),
+    piece('mobo', { socket: 'AM5', ram: 'DDR5', form: 'mATX' }, item('placas-mae', 'placa-mae-a620m', 'Placa-mãe A620M AM5', 'Cia', 699, 'AM5, DDR5, mATX', art('placa-mae-a620m'),
+      'Placa compacta e barata para montar um Ryzen 7000 sem gastar muito.', { Soquete: 'AM5', Chipset: 'AMD A620', 'Memória': 'DDR5', Formato: 'mATX' })),
+    ...PECAS,
+    ...EXTRAS,
     item('perifericos', 'mousepad-grande', 'Mousepad grande 90 x 40 cm', 'Cia', 129, '90 x 40 cm', art('mousepad'),
       'Cobre a mesa toda, com base antiderrapante.', { Tamanho: '90 x 40 cm', Base: 'Borracha', Borda: 'Costurada' }),
-
     item('acessorios', 'carregador-30w', 'Carregador USB-C 30 W', 'Cia', 149, '30 W', art('carregador'),
       'Carga rápida para celular, fone e relógio.', { 'Potência': '30 W', 'Saída': '1 USB-C', 'Tensão': 'Bivolt' }),
     item('acessorios', 'power-bank', 'Power bank 10.000 mAh', 'Cia', 199, '10.000 mAh', art('power-bank'),
       'Uma ou duas cargas extras na mochila.', { Capacidade: '10.000 mAh', 'Saída': 'USB-C e USB-A', 'Potência': '20 W' }),
     item('acessorios', 'cabo-usb-c', 'Cabo USB-C reforçado 2 m', 'Cia', 59, '2 metros', art('cabo-usb-c'),
       'Revestimento trançado e conectores de metal.', { Comprimento: '2 metros', 'Potência': 'Até 100 W', 'Conexão': 'USB-C nas duas pontas' })
+
   ];
 })();

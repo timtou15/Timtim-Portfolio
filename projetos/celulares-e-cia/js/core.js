@@ -67,6 +67,7 @@ export function search(products, query, categories = {}) {
 
 const matches = (p, f, skip) =>
   (skip === 'cat' || !f.cat || p.cat === f.cat) &&
+  (skip === 'cond' || !f.cond || (f.cond === 'seminovo') === Boolean(p.cond)) &&
   (skip === 'brands' || !f.brands?.length || f.brands.includes(p.brand)) &&
   p.price >= (f.min || 0) && p.price <= (f.max || Infinity);
 
@@ -83,7 +84,8 @@ export function browse(products, filters, categories) {
     .reduce((m, p) => ({ ...m, [p[field]]: (m[p[field]] || 0) + 1 }), {});
   const items = found.filter((p) => matches(p, filters));
   if (SORTS[filters.sort]) items.sort(SORTS[filters.sort]);
-  return { items, cats: count('cat', 'cat'), brands: count('brands', 'brand') };
+  const conds = found.filter((p) => matches(p, filters, 'cond')).reduce((m, p) => ({ ...m, [p.cond ? 'seminovo' : 'novo']: (m[p.cond ? 'seminovo' : 'novo'] || 0) + 1 }), {});
+  return { items, cats: count('cat', 'cat'), brands: count('brands', 'brand'), conds };
 }
 
 /* Linhas do comparador, com aviso de quais valores são iguais em todos os produtos. */
@@ -131,30 +133,48 @@ export const PARTS = {
 const REST_WATTS = 100; // placa-mãe, memória, discos e ventoinhas
 const HEADROOM = 1.3;
 
+/* Para que resolução a placa de vídeo serve, pela nota de desempenho (GTX 1080 Ti = 100). */
+export const GAMING = [[160, '4K'], [100, '1440p no alto'], [60, '1080p no alto'], [0, '1080p no médio']];
+export const gamingFor = (score) => (score ? GAMING.find(([min]) => score >= min)[1] : '');
+
+/* Montagens prontas. Os testes conferem que cada uma passa sem erro nem aviso. */
+export const PRESETS = {
+  entrada: { name: 'Entrada', text: 'Ryzen 5 5600G e RX 6600 XT para 1080p.', parts: { cpu: 'ryzen-5-5600g', mobo: 'msi-x470-gaming-plus-max', ram: 'ddr4-corsair-16', gpu: 'rx-6600-xt-asus-dual', ssd: 'ssd-samsung-970-evo-plus', psu: 'fonte-bequiet-l8-530', case: 'lian-li-o11-dynamic' } },
+  equilibrada: { name: 'Equilibrada', text: 'Ryzen 7 7800X3D e RTX 4070 para 1440p.', parts: { cpu: 'ryzen-7-7800x3d', mobo: 'placa-mae-b650', ram: 'ddr5-corsair-vengeance-rgb', gpu: 'rtx-4070-gigabyte-aero', ssd: 'ssd-crucial-p3-plus-2tb', cooler: 'bequiet-dark-rock-top-flow', psu: 'fonte-corsair-hx620', case: 'lian-li-o11-dynamic' } },
+  topo: { name: 'Topo', text: 'Ryzen 9 9950X e RTX 4090 para 4K.', parts: { cpu: 'ryzen-9-9950x', mobo: 'placa-mae-b650', ram: 'ddr5-corsair-vengeance-rgb', gpu: 'rtx-4090-asus-strix', ssd: 'ssd-crucial-p3-plus-2tb', cooler: 'corsair-h100i', psu: 'fonte-kolink-continuum-1200', case: 'cm-cosmos-c700p' } }
+};
+
 /* Confere as peças escolhidas: { cpu: produto, gpu: produto, ... } */
 export function checkBuild(build) {
   const fit = (part) => build[part]?.fit;
   const issues = [];
   const add = (level, parts, text) => issues.push({ level, parts, text });
+  const [cpu, mobo, ram, gpu, cooler, psu, box] = ['cpu', 'mobo', 'ram', 'gpu', 'cooler', 'psu', 'case'].map(fit);
 
-  if (fit('cpu') && fit('mobo') && fit('cpu').socket !== fit('mobo').socket) {
-    add('erro', ['cpu', 'mobo'], `O processador usa soquete ${fit('cpu').socket} e a placa-mãe é ${fit('mobo').socket}.`);
-  }
-  if (fit('ram') && fit('mobo') && fit('ram').ram !== fit('mobo').ram) {
-    add('erro', ['ram', 'mobo'], `A placa-mãe aceita ${fit('mobo').ram} e a memória é ${fit('ram').ram}.`);
-  }
-  const draw = (fit('cpu')?.watts || 0) + (fit('gpu')?.watts || 0);
+  if (cpu && mobo && cpu.socket !== mobo.socket) add('erro', ['cpu', 'mobo'], `O processador usa soquete ${cpu.socket} e a placa-mãe é ${mobo.socket}.`);
+  if (ram && mobo && ram.ram !== mobo.ram) add('erro', ['ram', 'mobo'], `A placa-mãe aceita ${mobo.ram} e a memória é ${ram.ram}.`);
+  if (mobo?.form && box?.forms && !box.forms.includes(mobo.form)) add('erro', ['mobo', 'case'], `A placa-mãe é ${mobo.form} e o gabinete aceita só ${box.forms.join(', ')}.`);
+  if (gpu?.length && box?.gpuMax && gpu.length > box.gpuMax) add('erro', ['gpu', 'case'], `A placa de vídeo tem ${gpu.length} mm e cabem ${box.gpuMax} mm no gabinete.`);
+  if (cooler?.sockets && cpu && !cooler.sockets.includes(cpu.socket)) add('erro', ['cooler', 'cpu'], `A refrigeração não tem suporte para o soquete ${cpu.socket}.`);
+  if (cooler?.radiator && box && cooler.radiator > (box.radiator || 0)) add('erro', ['cooler', 'case'], `O radiador de ${cooler.radiator} mm não cabe no gabinete${box.radiator ? `, que aceita até ${box.radiator} mm` : ''}.`);
+  if (cooler?.tdp && cpu?.watts && cooler.tdp < cpu.watts) add('aviso', ['cooler', 'cpu'], `A refrigeração dá conta de ${cooler.tdp} W e o processador chega a ${cpu.watts} W. Ele vai esquentar e perder velocidade.`);
+
+  const draw = (cpu?.watts || 0) + (gpu?.watts || 0);
   const watts = draw ? draw + REST_WATTS : 0;
   const recommended = Math.ceil((watts * HEADROOM) / 50) * 50;
-  if (fit('psu') && watts) {
-    if (fit('psu').supplies < watts) add('erro', ['psu'], `A fonte entrega ${fit('psu').supplies} W e o consumo estimado é ${watts} W.`);
-    else if (fit('psu').supplies < recommended) add('aviso', ['psu'], `A fonte atende, mas com pouca folga. O ideal é ${recommended} W.`);
+  if (psu && watts) {
+    if (psu.supplies < watts) add('erro', ['psu'], `A fonte entrega ${psu.supplies} W e o consumo estimado é ${watts} W.`);
+    else if (psu.supplies < recommended) add('aviso', ['psu'], `A fonte atende, mas com pouca folga. O ideal é ${recommended} W.`);
   }
-  if (fit('cpu') && !fit('cpu').boxedCooler && !build.cooler) add('aviso', ['cooler'], 'Este processador não vem com cooler. Escolha uma refrigeração.');
-  if (fit('gpu')?.loop) add('aviso', ['gpu'], 'Esta placa de vídeo precisa de um circuito de água próprio. O water cooler do processador não serve para ela.');
+  if (cpu && !cpu.boxedCooler && !build.cooler) add('aviso', ['cooler'], 'Este processador não vem com cooler. Escolha uma refrigeração.');
+  if (gpu?.loop) add('aviso', ['gpu'], 'Esta placa de vídeo precisa de um circuito de água próprio. O water cooler do processador não serve para ela.');
 
+  // Sem placa de vídeo só funciona se o processador tiver vídeo integrado
+  const optional = [cpu?.igpu && 'gpu', cpu?.boxedCooler && 'cooler'].filter(Boolean);
+  if (cpu && !cpu.igpu && !build.gpu && Object.keys(build).length > 1) add('aviso', ['gpu', 'cpu'], 'Este processador não tem vídeo integrado. Sem placa de vídeo, o PC não mostra imagem.');
   const chosen = Object.keys(PARTS).filter((k) => build[k]);
-  const missing = Object.keys(PARTS).filter((k) => !build[k]);
+  const missing = Object.keys(PARTS).filter((k) => !build[k] && !optional.includes(k));
   const total = chosen.reduce((t, k) => t + build[k].price, 0);
-  return { issues, watts, recommended, missing, total, ok: !issues.some((i) => i.level === 'erro') };
+  const gaming = gpu ? gamingFor(gpu.score) : cpu?.igpu ? 'Jogos leves, vídeo integrado' : '';
+  return { issues, watts, recommended, missing, total, gaming, ok: !issues.some((i) => i.level === 'erro') };
 }

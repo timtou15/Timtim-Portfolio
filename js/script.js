@@ -88,7 +88,7 @@ const translations = {
         "projects.portfolio.desc": "Site pessoal com navegação animada entre seções, tema claro e escuro, cinco cores de destaque e conteúdo em português e inglês, tudo sem frameworks.",
         "projects.petshop.desc": "Agendamento em etapas com calendário próprio, perfis dos pets com vacinas e painel da equipe com arrastar e soltar e gráficos. Funciona sem internet.",
         "projects.store.name": "Loja de hardware",
-        "projects.store.desc": "Loja de demonstração com 67 produtos, montador de PC que confere a compatibilidade, comparador, busca que aceita erro de digitação e carrinho completo.",
+        "projects.store.desc": "Loja de demonstração com 173 produtos e 150 fotos reais de peças, montador de PC que confere soquete, gabinete, placa de vídeo e fonte, montagens prontas, comparador, busca que aceita erro de digitação e carrinho completo.",
         "projects.rebijoux.desc": "Joias de ouro reciclado de uma marca francesa, com passaporte digital conferido ao vivo na Ethereum e certificados registrados no Bitcoin, sem carteira e sem taxa. Em três idiomas.",
 
         "contact.title": "Contato",
@@ -199,7 +199,7 @@ const translations = {
         "projects.portfolio.desc": "Personal website with animated section navigation, light and dark themes, five accent colors and content in Portuguese and English, all without frameworks.",
         "projects.petshop.desc": "Step-by-step booking with a custom calendar, pet profiles with vaccines, and a staff board with drag and drop and charts. Works offline. In Portuguese.",
         "projects.store.name": "Hardware store",
-        "projects.store.desc": "Demo store with 67 products, a PC builder that checks compatibility, product comparison, typo-tolerant search and a full cart. In Portuguese.",
+        "projects.store.desc": "Demo store with 173 products and 150 real part photos, a PC builder that checks socket, case, graphics card and power supply, ready-made builds, product comparison, typo-tolerant search and a full cart. In Portuguese.",
         "projects.rebijoux.desc": "Recycled gold jewellery from a French brand, with a digital passport checked live on Ethereum and certificates timestamped on Bitcoin, with no wallet and no fee. In three languages.",
 
         "contact.title": "Contact Me",

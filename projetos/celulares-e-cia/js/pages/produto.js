@@ -1,5 +1,5 @@
 /* Página de produto: galeria, cores, ficha, avaliações do visitante e parecidos. */
-import { $, $$, card, emptyState, esc, icon, img, initPage, money, toast } from '../ui.js';
+import { $, $$, card, creditLine, emptyState, esc, icon, img, initPage, money, toast } from '../ui.js';
 import { CATEGORIES, PRODUCTS } from '../products.js';
 import { MAX_QTY, PIX_RATE } from '../core.js';
 import * as state from '../state.js';
@@ -29,17 +29,18 @@ if (!p) {
     <div class="detail">
       <div class="gallery">
         <div class="photo"><img id="foto" src="${img(p.images[0])}" alt="${esc(p.name)}" width="560" height="560"></div>
-        ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i, n) => `<button type="button" data-photo="${img(i)}" aria-label="Ver foto ${n + 1}" aria-pressed="${n === 0}"><img src="${img(i)}" alt="" width="80" height="80"></button>`).join('')}</div>` : ''}
-        ${p.images[0].endsWith('.svg') ? '<p class="tag">Imagem ilustrativa.</p>' : ''}
+        ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((i, n) => `<button type="button" data-photo="${img(i)}" data-credit="${esc(creditLine(i))}" aria-label="Ver foto ${n + 1}" aria-pressed="${n === 0}"><img src="${img(i)}" alt="" width="80" height="80"></button>`).join('')}</div>` : ''}
+        ${p.images[0].endsWith('.svg') ? '<p class="tag">Imagem ilustrativa.</p>' : `<p class="tag photo-credit" id="credito">${creditLine(p.images[0])}</p>`}
       </div>
       <div>
-        <p class="tag">${esc(p.brand)}</p>
+        <p class="tag">${esc(p.brand)}${p.cond ? ` · <span class="badge inline">${p.cond}</span>` : ''}</p>
         <h1>${esc(p.name)}</h1>
         <p class="about">${esc(p.about)}</p>
         ${colors.length > 1 ? `<div class="colors"><span id="cor">Cor: <b>${esc(p.color)}</b></span><ul aria-labelledby="cor">${colors.map((x) => `<li><a href="produto.html?id=${x.id}" style="--cor:${x.swatch}" aria-label="${esc(x.color)}, ${esc(x.tag)}" title="${esc(x.color)}, ${esc(x.tag)}"${x.id === p.id ? ' aria-current="true"' : ''}></a></li>`).join('')}</ul></div>` : ''}
         <p class="price big">${money(p.price)}</p>
         <p class="parcel">12x de ${money(p.price / 12)} sem juros, ou ${money(p.price * (1 - PIX_RATE))} no Pix</p>
         ${p.cat === 'controles' ? `<p class="note">${icon('tag')} Leve 3 controles e pague 2. O desconto entra no carrinho.</p>` : ''}
+        ${p.cond ? `<p class="note">${icon('check')} Seminovo revisado na loja, com 3 meses de garantia. Modelo fora de linha no fabricante.</p>` : ''}
         ${p.part ? `<p class="note">${icon('chip')} <a href="monte-seu-pc.html?${p.part}=${p.id}">Montar um PC com esta peça</a></p>` : ''}
         <div class="buy">
           <label for="qtd">Quantidade</label><input id="qtd" type="number" min="1" max="${MAX_QTY}" value="1" inputmode="numeric">
@@ -55,6 +56,7 @@ if (!p) {
     const b = e.target.closest('[data-photo]');
     if (!b) return;
     $('#foto').src = b.dataset.photo;
+    if ($('#credito')) $('#credito').innerHTML = b.dataset.credit;
     $$('[data-photo]', box).forEach((x) => x.setAttribute('aria-pressed', x === b));
   });
 

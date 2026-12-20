@@ -68,13 +68,47 @@ test('acompanhamento do pedido avança com o tempo', () => {
   assert.deepEqual([0, 1, 5, 12, 60].map((m) => loja.orderStep(now - m * 60000, now)), [0, 1, 2, 3, 4]);
 });
 
-test('monte seu PC: a sugestão do site é compatível e completa', () => {
-  const ids = { cpu: 'ryzen-7-5800x', mobo: 'placa-mae-b550', ram: 'memoria-ddr4-32', gpu: 'rtx-3090-msi-gaming-x-trio', ssd: 'ssd-nvme-1tb', cooler: 'water-cooler-360', psu: 'fonte-1000w', case: 'gabinete-vidro' };
-  const build = Object.fromEntries(Object.entries(ids).map(([k, id]) => [k, product(id)]));
-  Object.entries(build).forEach(([k, p]) => assert.equal(p?.part, k, ids[k]));
-  const r = loja.checkBuild(build);
-  assert.ok(r.ok);
-  assert.deepEqual([r.issues, r.missing], [[], []]);
+test('monte seu PC: as montagens prontas são compatíveis e completas', () => {
+  for (const [key, preset] of Object.entries(loja.PRESETS)) {
+    const build = Object.fromEntries(Object.entries(preset.parts).map(([k, id]) => [k, product(id)]));
+    Object.entries(build).forEach(([k, p]) => assert.equal(p?.part, k, `${key}: ${preset.parts[k]}`));
+    const r = loja.checkBuild(build);
+    assert.deepEqual([r.issues, r.missing], [[], []], key);
+    assert.ok(r.gaming, key);
+  }
+});
+
+test('monte seu PC: gabinete, comprimento da placa, cooler e vídeo integrado', () => {
+  const part = (fit) => ({ price: 1, fit });
+  const box = part({ forms: ['mATX', 'ITX'], gpuMax: 300, radiator: 240 });
+  const r = loja.checkBuild({
+    cpu: part({ socket: 'AM5', watts: 170 }), mobo: part({ socket: 'AM5', ram: 'DDR5', form: 'ATX' }),
+    gpu: part({ watts: 300, length: 320, score: 150 }), cooler: part({ sockets: ['AM4'], tdp: 150, radiator: 360 }), case: box
+  });
+  const texts = r.issues.map((i) => i.text).join(' ');
+  for (const word of ['ATX', '320 mm', 'AM5', '360 mm', '150 W']) assert.match(texts, new RegExp(word));
+  assert.equal(r.gaming, '1440p no alto');
+  // Com vídeo integrado e cooler na caixa, placa de vídeo e refrigeração deixam de faltar
+  const apu = loja.checkBuild({ cpu: part({ socket: 'AM4', watts: 65, igpu: true, boxedCooler: true }) });
+  assert.ok(!apu.missing.includes('gpu') && !apu.missing.includes('cooler'));
+  const noVideo = loja.checkBuild({ cpu: part({ socket: 'AM4', watts: 65 }), mobo: part({ socket: 'AM4', ram: 'DDR4' }) });
+  assert.ok(noVideo.issues.some((i) => /vídeo integrado/.test(i.text)));
+});
+
+test('catálogo: toda foto real tem crédito com licença conhecida e todo seminovo está marcado', async () => {
+  const { CREDITS, LICENSES } = await import('../celulares-e-cia/js/creditos.js');
+  const photos = PRODUCTS.flatMap((p) => p.images).filter((i) => i.startsWith('pecas/'));
+  assert.ok(photos.length >= 150);
+  for (const i of photos) {
+    const c = CREDITS[i.slice(6)];
+    assert.ok(c, i);
+    assert.ok(c[0] && c[2].startsWith('https://commons.wikimedia.org/'), i);
+    assert.ok(Object.hasOwn(LICENSES, c[1]), `${i}: ${c[1]}`);
+  }
+  assert.ok(PRODUCTS.length >= 167);
+  const used = loja.browse(PRODUCTS, { cond: 'seminovo' }, CATEGORIES);
+  assert.ok(used.items.length && used.items.every((p) => p.cond === 'Seminovo'));
+  assert.equal(used.conds.novo + used.conds.seminovo, PRODUCTS.length);
 });
 
 test('monte seu PC: aponta soquete, memória e fonte errados', () => {

@@ -5,16 +5,29 @@ import { CATEGORIES, PRODUCTS } from './products.js';
 import { MAX_QTY, search } from './core.js';
 import * as state from './state.js';
 import { icon } from './icons.js';
+import { CREDITS, LICENSES } from './creditos.js';
 
 export { $, $$, esc, money, plural, toast, icon };
 
 export const img = (name) => `images/${name.includes('.') ? name : `${name}.webp`}`;
 
+/* Crédito de uma foto do Commons, ou null para fotos das marcas e ilustrações */
+export function credit(name) {
+  const c = CREDITS[name.replace(/^pecas\//, '')];
+  if (!name.startsWith('pecas/') || !c) return null;
+  const [author, license, source] = c;
+  return { author, license, source, licenseUrl: LICENSES[license] || '' };
+}
+export const creditLine = (name) => {
+  const c = credit(name);
+  return c ? `Foto: <a href="${c.source}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${c.licenseUrl ? `<a href="${c.licenseUrl}" target="_blank" rel="noopener license">${esc(c.license)}</a>` : esc(c.license === 'Public domain' ? 'domínio público' : c.license)}, via Wikimedia Commons` : '';
+};
+
 export const card = (p) => `
   <article class="product">
     <button type="button" class="fav" data-fav="${p.id}" aria-pressed="${state.favorites().includes(p.id)}" aria-label="Favoritar ${esc(p.name)}">${icon('heart')}</button>
     <a class="product-link" href="produto.html?id=${p.id}">
-      <span class="thumb"><img src="${img(p.images[0])}" alt="" width="300" height="300" loading="lazy"></span>
+      <span class="thumb">${p.cond ? `<span class="badge">${p.cond}</span>` : ''}<img src="${img(p.images[0])}" alt="" width="300" height="300" loading="lazy"></span>
       <h3>${esc(p.name)}</h3>
     </a>
     <p class="tag">${esc(p.tag)}</p>

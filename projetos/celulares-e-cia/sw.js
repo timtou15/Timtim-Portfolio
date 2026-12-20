@@ -1,5 +1,5 @@
 /* Gerado por build.mjs. */
-const CACHE = 'celulares-e-cia@5ddd9ebd15';
+const CACHE = 'celulares-e-cia@2812b87f23';
 const FILES = [
   "index.html",
   "produtos.html",
@@ -12,6 +12,7 @@ const FILES = [
   "favoritos.html",
   "sobre.html",
   "contato.html",
+  "creditos.html",
   "privacidade.html",
   "manifest.webmanifest",
   "../shared/css/base.css",
@@ -19,10 +20,12 @@ const FILES = [
   "../shared/js/shell.js",
   "css/style.css",
   "js/core.js",
+  "js/creditos.js",
   "js/icons.js",
   "js/pages/carrinho.js",
   "js/pages/comparar.js",
   "js/pages/contato.js",
+  "js/pages/creditos.js",
   "js/pages/favoritos.js",
   "js/pages/finalizar.js",
   "js/pages/index.js",
@@ -31,6 +34,7 @@ const FILES = [
   "js/pages/produto.js",
   "js/pages/produtos.js",
   "js/pages/simples.js",
+  "js/pecas.js",
   "js/products.js",
   "js/state.js",
   "js/ui.js"
