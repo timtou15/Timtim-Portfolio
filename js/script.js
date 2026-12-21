@@ -79,6 +79,7 @@ const translations = {
         "portfolio.demo": "Ver demo",
         "portfolio.more": "Ver tudo no GitHub",
 
+        "projects.chargeback.desc": "Mesa de operações de chargeback: fila de disputas Visa e Mastercard por prazo, dossiê de provas por código de motivo, chance de vitória explicável, Compelling Evidence 3.0 e laboratório para decidir quais disputas contestar. Dados 100% fictícios.",
         "projects.caseguard.desc": "Console de operações de suporte e risco: fila de casos com SLA, motor de risco AML/KYC explicável, triagem de sanções, calibração de qualidade e trilha de auditoria. Dados 100% sintéticos.",
         "projects.caseguard.tagI18n": "PT/EN",
         "projects.caseguard.tagA11y": "Acessibilidade",
@@ -190,6 +191,7 @@ const translations = {
         "portfolio.demo": "Live demo",
         "portfolio.more": "See everything on GitHub",
 
+        "projects.chargeback.desc": "Chargeback operations desk: Visa and Mastercard dispute queue sorted by deadline, evidence dossier per reason code, explainable win odds, Compelling Evidence 3.0 and a strategy lab to decide which disputes to fight. 100% fictional data.",
         "projects.caseguard.desc": "Support and risk operations console: case queue with SLA tracking, explainable AML/KYC risk engine, sanctions screening, QA calibration and audit trail. 100% synthetic data.",
         "projects.caseguard.tagI18n": "PT/EN",
         "projects.caseguard.tagA11y": "Accessibility",
