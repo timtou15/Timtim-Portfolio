@@ -373,6 +373,11 @@ document.querySelector(".nav-toggler").addEventListener("click", () => {
 });
 
 /* ============================= Portfolio Filter ============================= */
+// A filter with no project behind it (e.g. nothing in progress) is hidden.
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    const f = btn.dataset.filter;
+    if (f !== "all" && !document.querySelector(`.portfolio-item[data-status="${f}"]`)) btn.hidden = true;
+});
 document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
